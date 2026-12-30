@@ -1,0 +1,1714 @@
+[Info] [normal] Forwarded QEMU guest port: 21341->22; 18563->8080 30403->6379 29445->5201 21833->31234 22130->31236 26131->11211
+[Info] [test] Forwarded QEMU guest port: 8119->22; 23359->8080 18047->6379 28816->5201 6702->31234 20372->31236 29299->11211
+warning: unused macro definition: `for_aligned_chunks`
+  --> /root/asterinas/ostd/src/io/io_mem/util.rs:34:14
+   |
+34 | macro_rules! for_aligned_chunks {
+   |              ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_macros)]` (part of `#[warn(unused)]`) on by default
+help: consider annotating the enclosing module with `#[macro_use]`
+  --> /root/asterinas/ostd/src/io/io_mem/mod.rs:6:1
+   |
+ 6 + #[macro_use]
+ 7 | pub(crate) mod util;
+   |
+
+warning: unused import: `for_aligned_chunks`
+  --> /root/asterinas/ostd/src/io/io_mem/util.rs:64:16
+   |
+64 | pub(crate) use for_aligned_chunks;
+   |                ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused label
+   --> /root/asterinas/ostd/src/mm/dma/util.rs:114:22
+    |
+114 |     let priv_flags = 'priv_flags: {
+    |                      ^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_labels)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `num_cpus`
+   --> /root/asterinas/ostd/src/arch/x86/boot/smp.rs:117:84
+    |
+117 | pub(crate) unsafe fn bringup_all_aps(info_ptr: *const PerApRawInfo, pt_ptr: Paddr, num_cpus: u32) {
+    |                                                                                    ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_num_cpus`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `RangeCounter` is never constructed
+  --> /root/asterinas/ostd/src/util/range_counter.rs:13:19
+   |
+13 | pub(crate) struct RangeCounter {
+   |                   ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `add`, and `remove` are never used
+  --> /root/asterinas/ostd/src/util/range_counter.rs:21:25
+   |
+17 | impl RangeCounter {
+   | ----------------- associated items in this implementation
+...
+21 |     pub(crate) const fn new() -> Self {
+   |                         ^^^
+...
+40 |     pub(crate) fn add(&mut self, range: &Range<usize>) -> impl Iterator<Item = Range<usize>> {
+   |                   ^^^
+...
+71 |     pub(crate) fn remove(&mut self, range: &Range<usize>) -> impl Iterator<Item = Range<usize>> {
+   |                   ^^^^^^
+
+warning: function `for_each_chunk_with_max` is never used
+  --> /root/asterinas/ostd/src/io/io_mem/util.rs:67:15
+   |
+67 | pub(crate) fn for_each_chunk_with_max(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `copy_from_mmio_val` is never used
+   --> /root/asterinas/ostd/src/io/io_mem/util.rs:108:22
+    |
+108 | pub(crate) unsafe fn copy_from_mmio_val<T: PodOnce>(
+    |                      ^^^^^^^^^^^^^^^^^^
+
+warning: function `copy_to_mmio_val` is never used
+   --> /root/asterinas/ostd/src/io/io_mem/util.rs:137:22
+    |
+137 | pub(crate) unsafe fn copy_to_mmio_val<T: PodOnce>(
+    |                      ^^^^^^^^^^^^^^^^
+
+warning: function `memset_mmio_val` is never used
+   --> /root/asterinas/ostd/src/io/io_mem/util.rs:164:22
+    |
+164 | pub(crate) unsafe fn memset_mmio_val<T: PodOnce>(dst_io_ptr: &mut *mut u8, value: u8) -> usize {
+    |                      ^^^^^^^^^^^^^^^
+
+warning: `ostd` (lib) generated 10 warnings (run `cargo fix --lib -p ostd` to apply 3 suggestions)
+warning: unnecessary qualification
+   --> /root/asterinas/kernel/core/src/events/epoll/file.rs:272:30
+    |
+272 |     fn as_any(&self) -> &dyn core::any::Any { self }
+    |                              ^^^^^^^^^^^^^^
+    |
+    = note: requested on the command line with `-W unused-qualifications`
+help: remove the unnecessary path segments
+    |
+272 -     fn as_any(&self) -> &dyn core::any::Any { self }
+272 +     fn as_any(&self) -> &dyn Any { self }
+    |
+
+warning: unnecessary qualification
+   --> /root/asterinas/kernel/core/src/events/event_file.rs:219:30
+    |
+219 |     fn as_any(&self) -> &dyn core::any::Any { self }
+    |                              ^^^^^^^^^^^^^^
+    |
+help: remove the unnecessary path segments
+    |
+219 -     fn as_any(&self) -> &dyn core::any::Any { self }
+219 +     fn as_any(&self) -> &dyn Any { self }
+    |
+
+warning: unnecessary qualification
+   --> /root/asterinas/kernel/core/src/fs/file/fs_config_file.rs:248:30
+    |
+248 |     fn as_any(&self) -> &dyn core::any::Any { self }
+    |                              ^^^^^^^^^^^^^^
+    |
+help: remove the unnecessary path segments
+    |
+248 -     fn as_any(&self) -> &dyn core::any::Any { self }
+248 +     fn as_any(&self) -> &dyn Any { self }
+    |
+
+warning: unnecessary qualification
+   --> /root/asterinas/kernel/core/src/fs/file/fs_config_file.rs:313:30
+    |
+313 |     fn as_any(&self) -> &dyn core::any::Any { self }
+    |                              ^^^^^^^^^^^^^^
+    |
+help: remove the unnecessary path segments
+    |
+313 -     fn as_any(&self) -> &dyn core::any::Any { self }
+313 +     fn as_any(&self) -> &dyn Any { self }
+    |
+
+warning: unnecessary qualification
+   --> /root/asterinas/kernel/core/src/fs/file/inode_handle.rs:370:30
+    |
+370 |     fn as_any(&self) -> &dyn core::any::Any { self }
+    |                              ^^^^^^^^^^^^^^
+    |
+help: remove the unnecessary path segments
+    |
+370 -     fn as_any(&self) -> &dyn core::any::Any { self }
+370 +     fn as_any(&self) -> &dyn Any { self }
+    |
+
+warning: unnecessary qualification
+   --> /root/asterinas/kernel/core/src/fs/vfs/notify/inotify.rs:333:30
+    |
+333 |     fn as_any(&self) -> &dyn core::any::Any { self }
+    |                              ^^^^^^^^^^^^^^
+    |
+help: remove the unnecessary path segments
+    |
+333 -     fn as_any(&self) -> &dyn core::any::Any { self }
+333 +     fn as_any(&self) -> &dyn Any { self }
+    |
+
+warning: unused import: `aster_softirq::BottomHalfDisabled`
+ --> /root/asterinas/kernel/core/src/net/iface/init.rs:9:5
+  |
+9 | use aster_softirq::BottomHalfDisabled;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary qualification
+   --> /root/asterinas/kernel/core/src/net/socket/mod.rs:152:30
+    |
+152 |     fn as_any(&self) -> &dyn core::any::Any {
+    |                              ^^^^^^^^^^^^^^
+    |
+help: remove the unnecessary path segments
+    |
+152 -     fn as_any(&self) -> &dyn core::any::Any {
+152 +     fn as_any(&self) -> &dyn Any {
+    |
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/process/pid_file.rs:75:30
+   |
+75 |     fn as_any(&self) -> &dyn core::any::Any { self }
+   |                              ^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+75 -     fn as_any(&self) -> &dyn core::any::Any { self }
+75 +     fn as_any(&self) -> &dyn Any { self }
+   |
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:84:15
+   |
+84 |     if size < core::mem::size_of::<OpenHow>() {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+84 -     if size < core::mem::size_of::<OpenHow>() {
+84 +     if size < size_of::<OpenHow>() {
+   |
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:93:15
+   |
+93 |     if size > core::mem::size_of::<OpenHow>() {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+93 -     if size > core::mem::size_of::<OpenHow>() {
+93 +     if size > size_of::<OpenHow>() {
+   |
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:95:33
+   |
+95 |         let extra_len = (size - core::mem::size_of::<OpenHow>()).min(extra.len());
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+95 -         let extra_len = (size - core::mem::size_of::<OpenHow>()).min(extra.len());
+95 +         let extra_len = (size - size_of::<OpenHow>()).min(extra.len());
+   |
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:96:37
+   |
+96 |         let extra_addr = how_addr + core::mem::size_of::<OpenHow>();
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+96 -         let extra_addr = how_addr + core::mem::size_of::<OpenHow>();
+96 +         let extra_addr = how_addr + size_of::<OpenHow>();
+   |
+
+warning: unnecessary qualification
+   --> /root/asterinas/kernel/core/src/syscall/signalfd.rs:224:30
+    |
+224 |     fn as_any(&self) -> &dyn core::any::Any { self }
+    |                              ^^^^^^^^^^^^^^
+    |
+help: remove the unnecessary path segments
+    |
+224 -     fn as_any(&self) -> &dyn core::any::Any { self }
+224 +     fn as_any(&self) -> &dyn Any { self }
+    |
+
+warning: the item `Any` is imported redundantly
+  --> /root/asterinas/kernel/core/src/time/timerfd.rs:4:5
+   |
+ 4 |     any::Any,
+   |     ^^^^^^^^
+...
+18 |     prelude::*,
+   |     ---------- the item `Any` is already imported here
+   |
+   = note: requested on the command line with `-W redundant-imports`
+
+warning: unreachable `pub` item
+   --> /root/asterinas/kernel/core/src/fs/file/file_common.rs:105:5
+    |
+105 |     pub fn new() -> Self {
+    |     ---^^^^^^^^^^^^^^^^^
+    |     |
+    |     help: consider restricting its visibility: `pub(crate)`
+    |
+    = note: requested on the command line with `-W unreachable-pub`
+
+warning: unreachable `pub` item
+   --> /root/asterinas/kernel/core/src/fs/file/file_common.rs:112:5
+    |
+112 |     pub fn pid(&self) -> Option<Pid> {
+    |     ---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     help: consider restricting its visibility: `pub(crate)`
+
+warning: type `FileOwner` is more private than the item `FileCommon::owner`
+  --> /root/asterinas/kernel/core/src/fs/file/file_common.rs:87:5
+   |
+87 |     pub fn owner(&self) -> &FileOwner {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `FileCommon::owner` is reachable at visibility `pub`
+   |
+note: but type `FileOwner` is only usable at visibility `pub(crate)`
+  --> /root/asterinas/kernel/core/src/fs/file/file_common.rs:99:1
+   |
+99 | pub(crate) struct FileOwner {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `inode_handle::SeekFrom` is more private than the item `FileLike::seek`
+   --> /root/asterinas/kernel/core/src/fs/file/file_handle.rs:128:5
+    |
+128 |     fn seek(&self, seek_from: SeekFrom) -> Result<usize> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `FileLike::seek` is reachable at visibility `pub`
+    |
+note: but type `inode_handle::SeekFrom` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_handle.rs:668:1
+    |
+668 | pub(crate) enum SeekFrom {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `FallocMode` is more private than the item `FileLike::fallocate`
+   --> /root/asterinas/kernel/core/src/fs/file/file_handle.rs:132:5
+    |
+132 |     fn fallocate(&self, _mode: FallocMode, _offset: usize, _len: usize) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `FileLike::fallocate` is reachable at visibility `pub`
+    |
+note: but type `FallocMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:825:1
+    |
+825 | pub(crate) enum FallocMode {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: trait `net::socket::Socket` is more private than the item `FileLike::as_socket`
+   --> /root/asterinas/kernel/core/src/fs/file/file_handle.rs:139:5
+    |
+139 |     fn as_socket(&self) -> Option<&dyn Socket> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `FileLike::as_socket` is reachable at visibility `pub`
+    |
+note: but trait `net::socket::Socket` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/net/socket/mod.rs:81:1
+    |
+ 81 | pub(crate) trait Socket: private::SocketPrivate + Send + Sync {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Mount` is more private than the item `AnonInodeFs::mount_node`
+  --> /root/asterinas/kernel/core/src/fs/fs_impls/pseudofs/anon_inodefs.rs:45:5
+   |
+45 |     pub fn mount_node() -> &'static Arc<Mount> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ associated function `AnonInodeFs::mount_node` is reachable at visibility `pub`
+   |
+note: but type `Mount` is only usable at visibility `pub(crate)`
+  --> /root/asterinas/kernel/core/src/fs/vfs/path/mount.rs:36:1
+   |
+36 | pub(crate) struct Mount {
+   | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Metadata` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::metadata`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:404:5
+    |
+404 |     default fn metadata(&self) -> Result<Metadata> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::metadata` is reachable at visibility `pub`
+    |
+note: but type `Metadata` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:37:1
+    |
+ 37 | pub(crate) struct Metadata {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `InodeMode` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::mode`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:414:5
+    |
+414 |     default fn mode(&self) -> Result<InodeMode> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::mode` is reachable at visibility `pub`
+    |
+note: but type `InodeMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_attr/mode.rs:7:1
+    |
+  7 | / bitflags! {
+  8 | |     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+  9 | |     pub(crate) struct InodeMode: u16 {
+ 10 | |         /// set-user-ID
+...   |
+ 35 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_mode`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:418:5
+    |
+418 |     default fn set_mode(&self, _self_dentry: &VfsDentry, mode: InodeMode) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_mode` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `InodeMode` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_mode`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:418:5
+    |
+418 |     default fn set_mode(&self, _self_dentry: &VfsDentry, mode: InodeMode) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_mode` is reachable at visibility `pub`
+    |
+note: but type `InodeMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_attr/mode.rs:7:1
+    |
+  7 | / bitflags! {
+  8 | |     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+  9 | |     pub(crate) struct InodeMode: u16 {
+ 10 | |         /// set-user-ID
+...   |
+ 35 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::resize`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:426:5
+    |
+426 |     default fn resize(&self, _self_dentry: &VfsDentry, _new_size: usize) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::resize` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_atime`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:436:5
+    |
+436 |     default fn set_atime(&self, _self_dentry: &VfsDentry, _time: Duration) {}
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_atime` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_mtime`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:442:5
+    |
+442 |     default fn set_mtime(&self, _self_dentry: &VfsDentry, _time: Duration) {}
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_mtime` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_ctime`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:448:5
+    |
+448 |     default fn set_ctime(&self, _self_dentry: &VfsDentry, _time: Duration) {}
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_ctime` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Uid` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::owner`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:450:5
+    |
+450 |     default fn owner(&self) -> Result<Uid> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::owner` is reachable at visibility `pub`
+    |
+note: but type `Uid` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/process/credentials/user.rs:11:1
+    |
+ 11 | pub(crate) struct Uid(u32);
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_owner`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:454:5
+    |
+454 |     default fn set_owner(&self, _self_dentry: &VfsDentry, _uid: Uid) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_owner` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Uid` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_owner`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:454:5
+    |
+454 |     default fn set_owner(&self, _self_dentry: &VfsDentry, _uid: Uid) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_owner` is reachable at visibility `pub`
+    |
+note: but type `Uid` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/process/credentials/user.rs:11:1
+    |
+ 11 | pub(crate) struct Uid(u32);
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Gid` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::group`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:458:5
+    |
+458 |     default fn group(&self) -> Result<Gid> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::group` is reachable at visibility `pub`
+    |
+note: but type `Gid` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/process/credentials/group.rs:11:1
+    |
+ 11 | pub(crate) struct Gid(u32);
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_group`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:462:5
+    |
+462 |     default fn set_group(&self, _self_dentry: &VfsDentry, _gid: Gid) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_group` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Gid` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_group`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:462:5
+    |
+462 |     default fn set_group(&self, _self_dentry: &VfsDentry, _gid: Gid) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::set_group` is reachable at visibility `pub`
+    |
+note: but type `Gid` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/process/credentials/group.rs:11:1
+    |
+ 11 | pub(crate) struct Gid(u32);
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: trait `file_system::FileSystem` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::fs`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:466:5
+    |
+466 |     default fn fs(&self) -> Arc<dyn FileSystem> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::fs` is reachable at visibility `pub`
+    |
+note: but trait `file_system::FileSystem` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/file_system.rs:12:1
+    |
+ 12 | pub(crate) trait FileSystem: Any + Sync + Send {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::create`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:474:5
+    |
+474 | /     default fn create(
+475 | |         &self,
+476 | |         _self_dentry: &VfsDentry,
+477 | |         name: &str,
+478 | |         _type_: InodeType,
+479 | |         mode: InodeMode,
+480 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::create` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `InodeMode` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::create`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:474:5
+    |
+474 | /     default fn create(
+475 | |         &self,
+476 | |         _self_dentry: &VfsDentry,
+477 | |         name: &str,
+478 | |         _type_: InodeType,
+479 | |         mode: InodeMode,
+480 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::create` is reachable at visibility `pub`
+    |
+note: but type `InodeMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_attr/mode.rs:7:1
+    |
+  7 | / bitflags! {
+  8 | |     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+  9 | |     pub(crate) struct InodeMode: u16 {
+ 10 | |         /// set-user-ID
+...   |
+ 35 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::mknod`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:507:5
+    |
+507 | /     default fn mknod(
+508 | |         &self,
+509 | |         _self_dentry: &VfsDentry,
+510 | |         _name: &str,
+511 | |         _mode: InodeMode,
+512 | |         _dev: MknodType,
+513 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::mknod` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `InodeMode` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::mknod`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:507:5
+    |
+507 | /     default fn mknod(
+508 | |         &self,
+509 | |         _self_dentry: &VfsDentry,
+510 | |         _name: &str,
+511 | |         _mode: InodeMode,
+512 | |         _dev: MknodType,
+513 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::mknod` is reachable at visibility `pub`
+    |
+note: but type `InodeMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_attr/mode.rs:7:1
+    |
+  7 | / bitflags! {
+  8 | |     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+  9 | |     pub(crate) struct InodeMode: u16 {
+ 10 | |         /// set-user-ID
+...   |
+ 35 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `MknodType` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::mknod`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:507:5
+    |
+507 | /     default fn mknod(
+508 | |         &self,
+509 | |         _self_dentry: &VfsDentry,
+510 | |         _name: &str,
+511 | |         _mode: InodeMode,
+512 | |         _dev: MknodType,
+513 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::mknod` is reachable at visibility `pub`
+    |
+note: but type `MknodType` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:257:1
+    |
+257 | pub(crate) enum MknodType {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::link`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:517:5
+    |
+517 | /     default fn link(
+518 | |         &self,
+519 | |         _self_dentry: &VfsDentry,
+520 | |         _old_dentry: &VfsDentry,
+521 | |         _name: &str,
+522 | |     ) -> Result<()> {
+    | |___________________^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::link` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::unlink`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:526:5
+    |
+526 |     default fn unlink(&self, _child_dentry: &VfsDentry) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::unlink` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::rmdir`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:530:5
+    |
+530 |     default fn rmdir(&self, _child_dentry: &VfsDentry) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::rmdir` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::rename`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:534:5
+    |
+534 | /     default fn rename(
+535 | |         &self,
+536 | |         _old_child_dentry: &VfsDentry,
+537 | |         _new_dir_dentry: &VfsDentry,
+...   |
+540 | |         _mode: RenameMode,
+541 | |     ) -> Result<()> {
+    | |___________________^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::rename` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `RenameMode` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::rename`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:534:5
+    |
+534 | /     default fn rename(
+535 | |         &self,
+536 | |         _old_child_dentry: &VfsDentry,
+537 | |         _new_dir_dentry: &VfsDentry,
+...   |
+540 | |         _mode: RenameMode,
+541 | |     ) -> Result<()> {
+    | |___________________^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::rename` is reachable at visibility `pub`
+    |
+note: but type `RenameMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:846:1
+    |
+846 | pub(crate) enum RenameMode {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `SymbolicLink` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::read_link`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:572:5
+    |
+572 |     default fn read_link(&self) -> Result<SymbolicLink> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::read_link` is reachable at visibility `pub`
+    |
+note: but type `SymbolicLink` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:807:1
+    |
+807 | pub(crate) enum SymbolicLink {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::open`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:579:5
+    |
+579 | /     default fn open(
+580 | |         &self,
+581 | |         _self_dentry: &VfsDentry,
+582 | |         _access_mode: AccessMode,
+583 | |         _status_flags: StatusFlags,
+584 | |     ) -> Option<Result<Box<dyn PerOpenFileOps>>> {
+    | |________________________________________________^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::open` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `FallocMode` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::fallocate`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:592:5
+    |
+592 |     default fn fallocate(&self, _mode: FallocMode, _offset: usize, _len: usize) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::fallocate` is reachable at visibility `pub`
+    |
+note: but type `FallocMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:825:1
+    |
+825 | pub(crate) enum FallocMode {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `RevalidationPolicy` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::revalidation_policy`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:596:5
+    |
+596 |     default fn revalidation_policy(&self) -> RevalidationPolicy {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::revalidation_policy` is reachable at visibility `pub`
+    |
+note: but type `RevalidationPolicy` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:273:1
+    |
+273 | / bitflags! {
+274 | |     /// Policy that controls when the VFS revalidates cached inode entries.
+275 | |     ///
+276 | |     /// # Why revalidation is needed
+...   |
+335 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `Extension` is more private than the item `systree_inode::<impl fs_apis::inode::Inode for KInode>::extension`
+   --> /root/asterinas/kernel/core/src/fs/utils/systree_inode.rs:608:5
+    |
+608 |     default fn extension(&self) -> &Extension {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `systree_inode::<impl fs_apis::inode::Inode for KInode>::extension` is reachable at visibility `pub`
+    |
+note: but type `Extension` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:773:1
+    |
+773 | pub(crate) struct Extension {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::resize`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:390:5
+    |
+390 |     fn resize(&self, self_dentry: &Dentry, new_size: usize) -> Result<()>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::resize` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Metadata` is more private than the item `fs_apis::inode::Inode::metadata`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:409:5
+    |
+409 |     fn metadata(&self) -> Result<Metadata>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::metadata` is reachable at visibility `pub`
+    |
+note: but type `Metadata` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:37:1
+    |
+ 37 | pub(crate) struct Metadata {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `InodeMode` is more private than the item `fs_apis::inode::Inode::mode`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:418:5
+    |
+418 |     fn mode(&self) -> Result<InodeMode>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::mode` is reachable at visibility `pub`
+    |
+note: but type `InodeMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_attr/mode.rs:7:1
+    |
+  7 | / bitflags! {
+  8 | |     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+  9 | |     pub(crate) struct InodeMode: u16 {
+ 10 | |         /// set-user-ID
+...   |
+ 35 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::set_mode`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:421:5
+    |
+421 |     fn set_mode(&self, self_dentry: &Dentry, mode: InodeMode) -> Result<()>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::set_mode` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `InodeMode` is more private than the item `fs_apis::inode::Inode::set_mode`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:421:5
+    |
+421 |     fn set_mode(&self, self_dentry: &Dentry, mode: InodeMode) -> Result<()>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::set_mode` is reachable at visibility `pub`
+    |
+note: but type `InodeMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_attr/mode.rs:7:1
+    |
+  7 | / bitflags! {
+  8 | |     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+  9 | |     pub(crate) struct InodeMode: u16 {
+ 10 | |         /// set-user-ID
+...   |
+ 35 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `Uid` is more private than the item `fs_apis::inode::Inode::owner`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:424:5
+    |
+424 |     fn owner(&self) -> Result<Uid>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::owner` is reachable at visibility `pub`
+    |
+note: but type `Uid` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/process/credentials/user.rs:11:1
+    |
+ 11 | pub(crate) struct Uid(u32);
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::set_owner`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:427:5
+    |
+427 |     fn set_owner(&self, self_dentry: &Dentry, uid: Uid) -> Result<()>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::set_owner` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Uid` is more private than the item `fs_apis::inode::Inode::set_owner`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:427:5
+    |
+427 |     fn set_owner(&self, self_dentry: &Dentry, uid: Uid) -> Result<()>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::set_owner` is reachable at visibility `pub`
+    |
+note: but type `Uid` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/process/credentials/user.rs:11:1
+    |
+ 11 | pub(crate) struct Uid(u32);
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Gid` is more private than the item `fs_apis::inode::Inode::group`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:430:5
+    |
+430 |     fn group(&self) -> Result<Gid>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::group` is reachable at visibility `pub`
+    |
+note: but type `Gid` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/process/credentials/group.rs:11:1
+    |
+ 11 | pub(crate) struct Gid(u32);
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::set_group`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:433:5
+    |
+433 |     fn set_group(&self, self_dentry: &Dentry, gid: Gid) -> Result<()>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::set_group` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Gid` is more private than the item `fs_apis::inode::Inode::set_group`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:433:5
+    |
+433 |     fn set_group(&self, self_dentry: &Dentry, gid: Gid) -> Result<()>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::set_group` is reachable at visibility `pub`
+    |
+note: but type `Gid` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/process/credentials/group.rs:11:1
+    |
+ 11 | pub(crate) struct Gid(u32);
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::set_atime`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:439:5
+    |
+439 |     fn set_atime(&self, self_dentry: &Dentry, time: Duration);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::set_atime` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::set_mtime`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:445:5
+    |
+445 |     fn set_mtime(&self, self_dentry: &Dentry, time: Duration);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::set_mtime` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::set_ctime`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:451:5
+    |
+451 |     fn set_ctime(&self, self_dentry: &Dentry, time: Duration);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::set_ctime` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::create`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:469:5
+    |
+469 | /     fn create(
+470 | |         &self,
+471 | |         self_dentry: &Dentry,
+472 | |         name: &str,
+473 | |         type_: InodeType,
+474 | |         mode: InodeMode,
+475 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `fs_apis::inode::Inode::create` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `InodeMode` is more private than the item `fs_apis::inode::Inode::create`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:469:5
+    |
+469 | /     fn create(
+470 | |         &self,
+471 | |         self_dentry: &Dentry,
+472 | |         name: &str,
+473 | |         type_: InodeType,
+474 | |         mode: InodeMode,
+475 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `fs_apis::inode::Inode::create` is reachable at visibility `pub`
+    |
+note: but type `InodeMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_attr/mode.rs:7:1
+    |
+  7 | / bitflags! {
+  8 | |     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+  9 | |     pub(crate) struct InodeMode: u16 {
+ 10 | |         /// set-user-ID
+...   |
+ 35 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::create_symlink`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:480:5
+    |
+480 | /     fn create_symlink(
+481 | |         &self,
+482 | |         self_dentry: &Dentry,
+483 | |         name: &str,
+484 | |         target: &str,
+485 | |         mode: InodeMode,
+486 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `fs_apis::inode::Inode::create_symlink` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `InodeMode` is more private than the item `fs_apis::inode::Inode::create_symlink`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:480:5
+    |
+480 | /     fn create_symlink(
+481 | |         &self,
+482 | |         self_dentry: &Dentry,
+483 | |         name: &str,
+484 | |         target: &str,
+485 | |         mode: InodeMode,
+486 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `fs_apis::inode::Inode::create_symlink` is reachable at visibility `pub`
+    |
+note: but type `InodeMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_attr/mode.rs:7:1
+    |
+  7 | / bitflags! {
+  8 | |     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+  9 | |     pub(crate) struct InodeMode: u16 {
+ 10 | |         /// set-user-ID
+...   |
+ 35 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::create_tmpfile`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:491:5
+    |
+491 | /     fn create_tmpfile(
+492 | |         &self,
+493 | |         self_dentry: &Dentry,
+494 | |         mode: InodeMode,
+495 | |         hard_linkability: HardLinkability,
+496 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `fs_apis::inode::Inode::create_tmpfile` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `InodeMode` is more private than the item `fs_apis::inode::Inode::create_tmpfile`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:491:5
+    |
+491 | /     fn create_tmpfile(
+492 | |         &self,
+493 | |         self_dentry: &Dentry,
+494 | |         mode: InodeMode,
+495 | |         hard_linkability: HardLinkability,
+496 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `fs_apis::inode::Inode::create_tmpfile` is reachable at visibility `pub`
+    |
+note: but type `InodeMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_attr/mode.rs:7:1
+    |
+  7 | / bitflags! {
+  8 | |     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+  9 | |     pub(crate) struct InodeMode: u16 {
+ 10 | |         /// set-user-ID
+...   |
+ 35 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `HardLinkability` is more private than the item `fs_apis::inode::Inode::create_tmpfile`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:491:5
+    |
+491 | /     fn create_tmpfile(
+492 | |         &self,
+493 | |         self_dentry: &Dentry,
+494 | |         mode: InodeMode,
+495 | |         hard_linkability: HardLinkability,
+496 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `fs_apis::inode::Inode::create_tmpfile` is reachable at visibility `pub`
+    |
+note: but type `HardLinkability` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:142:1
+    |
+142 | pub(crate) enum HardLinkability {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::mknod`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:501:5
+    |
+501 | /     fn mknod(
+502 | |         &self,
+503 | |         self_dentry: &Dentry,
+504 | |         name: &str,
+505 | |         mode: InodeMode,
+506 | |         type_: MknodType,
+507 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `fs_apis::inode::Inode::mknod` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `InodeMode` is more private than the item `fs_apis::inode::Inode::mknod`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:501:5
+    |
+501 | /     fn mknod(
+502 | |         &self,
+503 | |         self_dentry: &Dentry,
+504 | |         name: &str,
+505 | |         mode: InodeMode,
+506 | |         type_: MknodType,
+507 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `fs_apis::inode::Inode::mknod` is reachable at visibility `pub`
+    |
+note: but type `InodeMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_attr/mode.rs:7:1
+    |
+  7 | / bitflags! {
+  8 | |     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+  9 | |     pub(crate) struct InodeMode: u16 {
+ 10 | |         /// set-user-ID
+...   |
+ 35 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `MknodType` is more private than the item `fs_apis::inode::Inode::mknod`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:501:5
+    |
+501 | /     fn mknod(
+502 | |         &self,
+503 | |         self_dentry: &Dentry,
+504 | |         name: &str,
+505 | |         mode: InodeMode,
+506 | |         type_: MknodType,
+507 | |     ) -> Result<Arc<dyn Inode>> {
+    | |_______________________________^ method `fs_apis::inode::Inode::mknod` is reachable at visibility `pub`
+    |
+note: but type `MknodType` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:257:1
+    |
+257 | pub(crate) enum MknodType {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::open`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:512:5
+    |
+512 | /     fn open(
+513 | |         &self,
+514 | |         self_dentry: &Dentry,
+515 | |         access_mode: AccessMode,
+516 | |         status_flags: StatusFlags,
+517 | |     ) -> Option<Result<Box<dyn PerOpenFileOps>>> {
+    | |________________________________________________^ method `fs_apis::inode::Inode::open` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::link`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:522:5
+    |
+522 |     fn link(&self, self_dentry: &Dentry, old_dentry: &Dentry, name: &str) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::link` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::unlink`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:527:5
+    |
+527 |     fn unlink(&self, child_dentry: &Dentry) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::unlink` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::rmdir`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:532:5
+    |
+532 |     fn rmdir(&self, child_dentry: &Dentry) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::rmdir` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::rename`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:542:5
+    |
+542 | /     fn rename(
+543 | |         &self,
+544 | |         old_child_dentry: &Dentry,
+545 | |         new_dir_dentry: &Dentry,
+...   |
+548 | |         mode: RenameMode,
+549 | |     ) -> Result<()> {
+    | |___________________^ method `fs_apis::inode::Inode::rename` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `RenameMode` is more private than the item `fs_apis::inode::Inode::rename`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:542:5
+    |
+542 | /     fn rename(
+543 | |         &self,
+544 | |         old_child_dentry: &Dentry,
+545 | |         new_dir_dentry: &Dentry,
+...   |
+548 | |         mode: RenameMode,
+549 | |     ) -> Result<()> {
+    | |___________________^ method `fs_apis::inode::Inode::rename` is reachable at visibility `pub`
+    |
+note: but type `RenameMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:846:1
+    |
+846 | pub(crate) enum RenameMode {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `SymbolicLink` is more private than the item `fs_apis::inode::Inode::read_link`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:554:5
+    |
+554 |     fn read_link(&self) -> Result<SymbolicLink> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::read_link` is reachable at visibility `pub`
+    |
+note: but type `SymbolicLink` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:807:1
+    |
+807 | pub(crate) enum SymbolicLink {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `FallocMode` is more private than the item `fs_apis::inode::Inode::fallocate`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:565:5
+    |
+565 |     fn fallocate(&self, mode: FallocMode, offset: usize, len: usize) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::fallocate` is reachable at visibility `pub`
+    |
+note: but type `FallocMode` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:825:1
+    |
+825 | pub(crate) enum FallocMode {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: trait `file_system::FileSystem` is more private than the item `fs_apis::inode::Inode::fs`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:570:5
+    |
+570 |     fn fs(&self) -> Arc<dyn FileSystem>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::fs` is reachable at visibility `pub`
+    |
+note: but trait `file_system::FileSystem` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/file_system.rs:12:1
+    |
+ 12 | pub(crate) trait FileSystem: Any + Sync + Send {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `RevalidationPolicy` is more private than the item `fs_apis::inode::Inode::revalidation_policy`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:578:5
+    |
+578 |     fn revalidation_policy(&self) -> RevalidationPolicy {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::revalidation_policy` is reachable at visibility `pub`
+    |
+note: but type `RevalidationPolicy` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:273:1
+    |
+273 | / bitflags! {
+274 | |     /// Policy that controls when the VFS revalidates cached inode entries.
+275 | |     ///
+276 | |     /// # Why revalidation is needed
+...   |
+335 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `Extension` is more private than the item `fs_apis::inode::Inode::extension`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:633:5
+    |
+633 |     fn extension(&self) -> &Extension;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::extension` is reachable at visibility `pub`
+    |
+note: but type `Extension` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:773:1
+    |
+773 | pub(crate) struct Extension {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::set_xattr`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:636:5
+    |
+636 | /     fn set_xattr(
+637 | |         &self,
+638 | |         self_dentry: &Dentry,
+639 | |         name: XattrName,
+640 | |         value_reader: &mut VmReader,
+641 | |         flags: XattrSetFlags,
+642 | |     ) -> Result<()> {
+    | |___________________^ method `fs_apis::inode::Inode::set_xattr` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `XattrName<'_>` is more private than the item `fs_apis::inode::Inode::set_xattr`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:636:5
+    |
+636 | /     fn set_xattr(
+637 | |         &self,
+638 | |         self_dentry: &Dentry,
+639 | |         name: XattrName,
+640 | |         value_reader: &mut VmReader,
+641 | |         flags: XattrSetFlags,
+642 | |     ) -> Result<()> {
+    | |___________________^ method `fs_apis::inode::Inode::set_xattr` is reachable at visibility `pub`
+    |
+note: but type `XattrName<'_>` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/xattr.rs:94:1
+    |
+ 94 | pub(crate) struct XattrName<'a> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `XattrSetFlags` is more private than the item `fs_apis::inode::Inode::set_xattr`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:636:5
+    |
+636 | /     fn set_xattr(
+637 | |         &self,
+638 | |         self_dentry: &Dentry,
+639 | |         name: XattrName,
+640 | |         value_reader: &mut VmReader,
+641 | |         flags: XattrSetFlags,
+642 | |     ) -> Result<()> {
+    | |___________________^ method `fs_apis::inode::Inode::set_xattr` is reachable at visibility `pub`
+    |
+note: but type `XattrSetFlags` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/xattr.rs:146:1
+    |
+146 | / bitflags::bitflags! {
+147 | |     /// Flags for setting an xattr value.
+148 | |     #[derive(Clone, Copy, Debug)]
+149 | |     pub(crate) struct XattrSetFlags: u8 {
+...   |
+157 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags::bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: type `XattrName<'_>` is more private than the item `fs_apis::inode::Inode::get_xattr`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:647:5
+    |
+647 |     fn get_xattr(&self, name: XattrName, value_writer: &mut VmWriter) -> Result<usize> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::get_xattr` is reachable at visibility `pub`
+    |
+note: but type `XattrName<'_>` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/xattr.rs:94:1
+    |
+ 94 | pub(crate) struct XattrName<'a> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `XattrNamespace` is more private than the item `fs_apis::inode::Inode::list_xattr`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:652:5
+    |
+652 |     fn list_xattr(&self, namespace: XattrNamespace, list_writer: &mut VmWriter) -> Result<usize> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::list_xattr` is reachable at visibility `pub`
+    |
+note: but type `XattrNamespace` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/xattr.rs:80:1
+    |
+ 80 | pub(crate) enum XattrNamespace {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vfs::path::dentry::Dentry` is more private than the item `fs_apis::inode::Inode::remove_xattr`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:657:5
+    |
+657 |     fn remove_xattr(&self, self_dentry: &Dentry, _name: XattrName) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::remove_xattr` is reachable at visibility `pub`
+    |
+note: but type `vfs::path::dentry::Dentry` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/path/dentry.rs:133:1
+    |
+133 | pub(crate) struct Dentry {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `XattrName<'_>` is more private than the item `fs_apis::inode::Inode::remove_xattr`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:657:5
+    |
+657 |     fn remove_xattr(&self, self_dentry: &Dentry, _name: XattrName) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::remove_xattr` is reachable at visibility `pub`
+    |
+note: but type `XattrName<'_>` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/xattr.rs:94:1
+    |
+ 94 | pub(crate) struct XattrName<'a> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Permission` is more private than the item `fs_apis::inode::Inode::check_permission`
+   --> /root/asterinas/kernel/core/src/fs/vfs/fs_apis/inode.rs:665:5
+    |
+665 |     fn check_permission(&self, mut perm: Permission) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `fs_apis::inode::Inode::check_permission` is reachable at visibility `pub`
+    |
+note: but type `Permission` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/fs/file/inode_attr/permission.rs:5:1
+    |
+  5 | / bitflags! {
+  6 | |     #[derive(Clone, Copy, Debug)]
+  7 | |     pub(crate) struct Permission: u16 {
+...   |
+ 19 | | }
+    | |_^
+    = note: this warning originates in the macro `$crate::__declare_public_bitflags` which comes from the expansion of the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trait `net::socket::Socket` is more private than the item `net::socket::<impl FileLike for T>::as_socket`
+   --> /root/asterinas/kernel/core/src/net/socket/mod.rs:184:5
+    |
+184 |     fn as_socket(&self) -> Option<&dyn Socket> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `net::socket::<impl FileLike for T>::as_socket` is reachable at visibility `pub`
+    |
+note: but trait `net::socket::Socket` is only usable at visibility `pub(crate)`
+   --> /root/asterinas/kernel/core/src/net/socket/mod.rs:81:1
+    |
+ 81 | pub(crate) trait Socket: private::SocketPrivate + Send + Sync {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unreachable `pub` item
+   --> /root/asterinas/kernel/core/src/process/posix_thread/thread_local.rs:330:1
+    |
+330 | pub type FileTableRef<'a> = Ref<'a, RwArc<FileTable>>;
+    | ---^^^^^^^^^^^^^^^^^^^^^^
+    | |
+    | help: consider restricting its visibility: `pub(super)`
+    |
+    = help: or consider exporting it for use by other crates
+
+warning: function `register_subsystem` is never used
+  --> /root/asterinas/kernel/core/src/fs/fs_impls/configfs/mod.rs:30:15
+   |
+30 | pub(crate) fn register_subsystem(subsystem: Arc<dyn SysBranchNode>) -> Result<()> {
+   |               ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `aster-core` (lib) generated 98 warnings (run `cargo fix --lib -p aster-core` to apply 17 suggestions)
+warning: unused import: `ostd_pod::Pod`
+ --> /root/asterinas/kernel/comps/drm/src/amdgpu/ioctl.rs:8:5
+  |
+8 | use ostd_pod::Pod;
+  |     ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `current`
+ --> /root/asterinas/kernel/comps/drm/src/dma_buf.rs:7:5
+  |
+7 |     current,
+  |     ^^^^^^^
+
+warning: unused variable: `what`
+   --> /root/asterinas/kernel/comps/drm/src/ioctl/kms.rs:739:43
+    |
+739 |             let signed_u32 = |value: u64, what: &str| -> Result<u32> {
+    |                                           ^^^^ help: if this is intentional, prefix it with an underscore: `_what`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `mmPCIE_INDEX` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:20:11
+   |
+20 | pub const mmPCIE_INDEX: usize = 0x0000_0000;
+   |           ^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_PCIE_INDEX`
+   |
+   = note: `#[warn(non_upper_case_globals)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: constant `mmPCIE_DATA` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:21:11
+   |
+21 | pub const mmPCIE_DATA: usize = 0x0000_0004;
+   |           ^^^^^^^^^^^ help: convert the identifier to upper case: `MM_PCIE_DATA`
+
+warning: constant `mmRCC_CNTL` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:22:11
+   |
+22 | pub const mmRCC_CNTL: usize = 0x0000_00B0;
+   |           ^^^^^^^^^^ help: convert the identifier to upper case: `MM_RCC_CNTL`
+
+warning: constant `mmGRBM_STATUS` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:23:11
+   |
+23 | pub const mmGRBM_STATUS: usize = 0x0000_2000;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_GRBM_STATUS`
+
+warning: constant `mmGRBM_GFX_INDEX` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:24:11
+   |
+24 | pub const mmGRBM_GFX_INDEX: usize = 0x0000_2004;
+   |           ^^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_GRBM_GFX_INDEX`
+
+warning: constant `mmCP_RB0_CNTL` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:25:11
+   |
+25 | pub const mmCP_RB0_CNTL: usize = 0x0000_3000;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB0_CNTL`
+
+warning: constant `mmCP_RB0_WPTR` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:26:11
+   |
+26 | pub const mmCP_RB0_WPTR: usize = 0x0000_3008;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB0_WPTR`
+
+warning: constant `mmCP_RB0_RPTR` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:27:11
+   |
+27 | pub const mmCP_RB0_RPTR: usize = 0x0000_3010;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB0_RPTR`
+
+warning: constant `mmCP_RB_BASE` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:28:11
+   |
+28 | pub const mmCP_RB_BASE: usize = 0x0000_3060;
+   |           ^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB_BASE`
+
+warning: constant `mmCP_RB_BASE_HI` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:29:11
+   |
+29 | pub const mmCP_RB_BASE_HI: usize = 0x0000_3064;
+   |           ^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB_BASE_HI`
+
+warning: constant `mmSDMA0_RB_CNTL` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:30:11
+   |
+30 | pub const mmSDMA0_RB_CNTL: usize = 0x0000_3800;
+   |           ^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_RB_CNTL`
+
+warning: constant `mmSDMA0_IB_OFFSET` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:31:11
+   |
+31 | pub const mmSDMA0_IB_OFFSET: usize = 0x0000_3808;
+   |           ^^^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_IB_OFFSET`
+
+warning: constant `mmSDMA0_IB_BASE` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:32:11
+   |
+32 | pub const mmSDMA0_IB_BASE: usize = 0x0000_380C;
+   |           ^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_IB_BASE`
+
+warning: constant `mmSDMA0_IB_BASE_HI` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:33:11
+   |
+33 | pub const mmSDMA0_IB_BASE_HI: usize = 0x0000_3810;
+   |           ^^^^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_IB_BASE_HI`
+
+warning: field `fd_flags` is never read
+   --> /root/asterinas/kernel/comps/drm/src/dma_buf.rs:125:13
+    |
+124 |         struct FdInfo {
+    |                ------ field in this struct
+125 |             fd_flags: aster_core::fs::file::file_table::FdFlags,
+    |             ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `aster-drm` (lib) generated 18 warnings (run `cargo fix --lib -p aster-drm` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-16-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+grub-mkrescue: warning: cannot open directory `/usr/local/grub/share/locale': No such file or directory.
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Drive current: -outdev 'stdio:/root/asterinas/target/osdk/asterinas-osdk-bin.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data, 25.2g free
+Added to ISO image: directory '/'='/tmp/grub.sqhe8r'
+xorriso : UPDATE :     298 files added in 1 seconds
+Added to ISO image: directory '/'='/root/asterinas/target/osdk/iso_root'
+xorriso : UPDATE :     303 files added in 1 seconds
+xorriso : UPDATE :  51.05% done
+ISO image produced: 84286 sectors
+Written to medium : 84286 sectors at LBA 0
+Writing to 'stdio:/root/asterinas/target/osdk/asterinas-osdk-bin.iso' completed successfully.
+
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.vmx [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.pcid [bit 17]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.erms [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.invpcid [bit 10]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512f [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512dq [bit 17]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.clwb [bit 24]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512cd [bit 28]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512bw [bit 30]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512vl [bit 31]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512vbmi [bit 1]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.umip [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.pku [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512vbmi2 [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.gfni [bit 8]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.vaes [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.vpclmulqdq [bit 10]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512vnni [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512bitalg [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512-vpopcntdq [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.la57 [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EDX.spec-ctrl [bit 26]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EDX.ssbd [bit 31]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=80000008h].EBX.wbnoinvd [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-vintr-pending [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-tsc-offset [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-hlt-exit [bit 7]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-invlpg-exit [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-mwait-exit [bit 10]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-rdpmc-exit [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-rdtsc-exit [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr3-load-noexit [bit 15]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr3-store-noexit [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr8-load-exit [bit 19]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr8-store-exit [bit 20]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-flexpriority [bit 21]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-vnmi-pending [bit 22]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-movdr-exit [bit 23]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-io-exit [bit 24]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-io-bitmap [bit 25]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-mtf [bit 27]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-msr-bitmap [bit 28]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-monitor-exit [bit 29]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-pause-exit [bit 30]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-secondary-ctls [bit 31]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-xapic [bit 0]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-ept [bit 1]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-desc-exit [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-rdtscp-exit [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-x2apic [bit 4]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-vpid [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-wbinvd-exit [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-unrestricted-guest [bit 7]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-register [bit 8]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-vid [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-rdrand-exit [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-invpcid-exit [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-vmfunc [bit 13]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-shadow-vmcs [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-intr-exit [bit 0]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-nmi-exit [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-vnmi [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-preemption-timer [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-posted-intr [bit 7]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-nosave-debugctl [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-load-perf-global-ctrl [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-ack-intr [bit 15]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-save-pat [bit 18]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-load-pat [bit 19]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-save-efer [bit 20]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-load-efer [bit 21]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-save-preemption-timer [bit 22]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-noload-debugctl [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-ia32e-mode [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-load-perf-global-ctrl [bit 13]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-load-pat [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-load-efer [bit 15]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(485h).vmx-store-lma [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(485h).vmx-activity-hlt [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(485h).vmx-vmwrite-vmexit-fields [bit 29]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-ept-execonly [bit 0]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-page-walk-4 [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch) [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-ept-2mb [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-ept-1gb [bit 17]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept [bit 20]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-eptad [bit 21]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-single-context [bit 25]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-all-context [bit 26]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invvpid [bit 32]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invvpid-single-addr [bit 40]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-single-context [bit 41]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invvpid-all-context [bit 42]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-single-context-noglobals [bit 43]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(480h).vmx-ins-outs [bit 54]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(480h).vmx-true-ctls [bit 55]
+qemu-system-x86_64: -device nvme,bus=pcie.0,addr=0x4,drive=nvme0n1,serial=nvme0n1: PCI: slot 4 function 0 not available for nvme, in use by virtio-serial-pci,id=(null)

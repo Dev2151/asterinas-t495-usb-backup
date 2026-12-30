@@ -1,0 +1,11 @@
+[package]
+name = "aster-sh"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "aster-sh"
+path = "src/main.rs"
+
+[lints.rust]
+unsafe_code = "allow"

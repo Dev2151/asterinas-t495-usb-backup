@@ -1,0 +1,362 @@
+[Info] [normal] Forwarded QEMU guest port: 16372->22; 25291->8080 29598->6379 13152->5201 21070->31234 12698->31236 2190->11211
+[Info] [test] Forwarded QEMU guest port: 9256->22; 19655->8080 10734->6379 15387->5201 15205->31234 26631->31236 16823->11211
+warning: unused macro definition: `for_aligned_chunks`
+  --> /root/asterinas/ostd/src/io/io_mem/util.rs:34:14
+   |
+34 | macro_rules! for_aligned_chunks {
+   |              ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_macros)]` (part of `#[warn(unused)]`) on by default
+help: consider annotating the enclosing module with `#[macro_use]`
+  --> /root/asterinas/ostd/src/io/io_mem/mod.rs:6:1
+   |
+ 6 + #[macro_use]
+ 7 | pub(crate) mod util;
+   |
+
+warning: unused import: `for_aligned_chunks`
+  --> /root/asterinas/ostd/src/io/io_mem/util.rs:64:16
+   |
+64 | pub(crate) use for_aligned_chunks;
+   |                ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused label
+   --> /root/asterinas/ostd/src/mm/dma/util.rs:114:22
+    |
+114 |     let priv_flags = 'priv_flags: {
+    |                      ^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_labels)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `num_cpus`
+   --> /root/asterinas/ostd/src/arch/x86/boot/smp.rs:117:84
+    |
+117 | pub(crate) unsafe fn bringup_all_aps(info_ptr: *const PerApRawInfo, pt_ptr: Paddr, num_cpus: u32) {
+    |                                                                                    ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_num_cpus`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `RangeCounter` is never constructed
+  --> /root/asterinas/ostd/src/util/range_counter.rs:13:19
+   |
+13 | pub(crate) struct RangeCounter {
+   |                   ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `add`, and `remove` are never used
+  --> /root/asterinas/ostd/src/util/range_counter.rs:21:25
+   |
+17 | impl RangeCounter {
+   | ----------------- associated items in this implementation
+...
+21 |     pub(crate) const fn new() -> Self {
+   |                         ^^^
+...
+40 |     pub(crate) fn add(&mut self, range: &Range<usize>) -> impl Iterator<Item = Range<usize>> {
+   |                   ^^^
+...
+71 |     pub(crate) fn remove(&mut self, range: &Range<usize>) -> impl Iterator<Item = Range<usize>> {
+   |                   ^^^^^^
+
+warning: function `for_each_chunk_with_max` is never used
+  --> /root/asterinas/ostd/src/io/io_mem/util.rs:67:15
+   |
+67 | pub(crate) fn for_each_chunk_with_max(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `copy_from_mmio_val` is never used
+   --> /root/asterinas/ostd/src/io/io_mem/util.rs:108:22
+    |
+108 | pub(crate) unsafe fn copy_from_mmio_val<T: PodOnce>(
+    |                      ^^^^^^^^^^^^^^^^^^
+
+warning: function `copy_to_mmio_val` is never used
+   --> /root/asterinas/ostd/src/io/io_mem/util.rs:137:22
+    |
+137 | pub(crate) unsafe fn copy_to_mmio_val<T: PodOnce>(
+    |                      ^^^^^^^^^^^^^^^^
+
+warning: function `memset_mmio_val` is never used
+   --> /root/asterinas/ostd/src/io/io_mem/util.rs:164:22
+    |
+164 | pub(crate) unsafe fn memset_mmio_val<T: PodOnce>(dst_io_ptr: &mut *mut u8, value: u8) -> usize {
+    |                      ^^^^^^^^^^^^^^^
+
+warning: `ostd` (lib) generated 10 warnings (run `cargo fix --lib -p ostd` to apply 3 suggestions)
+warning: unused import: `aster_softirq::BottomHalfDisabled`
+ --> /root/asterinas/kernel/core/src/net/iface/init.rs:9:5
+  |
+9 | use aster_softirq::BottomHalfDisabled;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:84:15
+   |
+84 |     if size < core::mem::size_of::<OpenHow>() {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: requested on the command line with `-W unused-qualifications`
+help: remove the unnecessary path segments
+   |
+84 -     if size < core::mem::size_of::<OpenHow>() {
+84 +     if size < size_of::<OpenHow>() {
+   |
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:93:15
+   |
+93 |     if size > core::mem::size_of::<OpenHow>() {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+93 -     if size > core::mem::size_of::<OpenHow>() {
+93 +     if size > size_of::<OpenHow>() {
+   |
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:95:33
+   |
+95 |         let extra_len = (size - core::mem::size_of::<OpenHow>()).min(extra.len());
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+95 -         let extra_len = (size - core::mem::size_of::<OpenHow>()).min(extra.len());
+95 +         let extra_len = (size - size_of::<OpenHow>()).min(extra.len());
+   |
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:96:37
+   |
+96 |         let extra_addr = how_addr + core::mem::size_of::<OpenHow>();
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+96 -         let extra_addr = how_addr + core::mem::size_of::<OpenHow>();
+96 +         let extra_addr = how_addr + size_of::<OpenHow>();
+   |
+
+warning: function `register_subsystem` is never used
+  --> /root/asterinas/kernel/core/src/fs/fs_impls/configfs/mod.rs:30:15
+   |
+30 | pub(crate) fn register_subsystem(subsystem: Arc<dyn SysBranchNode>) -> Result<()> {
+   |               ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `aster-core` (lib) generated 6 warnings (run `cargo fix --lib -p aster-core` to apply 5 suggestions)
+warning: unused import: `ostd_pod::Pod`
+ --> /root/asterinas/kernel/comps/drm/src/amdgpu/ioctl.rs:8:5
+  |
+8 | use ostd_pod::Pod;
+  |     ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `what`
+   --> /root/asterinas/kernel/comps/drm/src/ioctl/kms.rs:739:43
+    |
+739 |             let signed_u32 = |value: u64, what: &str| -> Result<u32> {
+    |                                           ^^^^ help: if this is intentional, prefix it with an underscore: `_what`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `mmPCIE_INDEX` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:20:11
+   |
+20 | pub const mmPCIE_INDEX: usize = 0x0000_0000;
+   |           ^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_PCIE_INDEX`
+   |
+   = note: `#[warn(non_upper_case_globals)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: constant `mmPCIE_DATA` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:21:11
+   |
+21 | pub const mmPCIE_DATA: usize = 0x0000_0004;
+   |           ^^^^^^^^^^^ help: convert the identifier to upper case: `MM_PCIE_DATA`
+
+warning: constant `mmRCC_CNTL` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:22:11
+   |
+22 | pub const mmRCC_CNTL: usize = 0x0000_00B0;
+   |           ^^^^^^^^^^ help: convert the identifier to upper case: `MM_RCC_CNTL`
+
+warning: constant `mmGRBM_STATUS` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:23:11
+   |
+23 | pub const mmGRBM_STATUS: usize = 0x0000_2000;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_GRBM_STATUS`
+
+warning: constant `mmGRBM_GFX_INDEX` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:24:11
+   |
+24 | pub const mmGRBM_GFX_INDEX: usize = 0x0000_2004;
+   |           ^^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_GRBM_GFX_INDEX`
+
+warning: constant `mmCP_RB0_CNTL` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:25:11
+   |
+25 | pub const mmCP_RB0_CNTL: usize = 0x0000_3000;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB0_CNTL`
+
+warning: constant `mmCP_RB0_WPTR` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:26:11
+   |
+26 | pub const mmCP_RB0_WPTR: usize = 0x0000_3008;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB0_WPTR`
+
+warning: constant `mmCP_RB0_RPTR` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:27:11
+   |
+27 | pub const mmCP_RB0_RPTR: usize = 0x0000_3010;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB0_RPTR`
+
+warning: constant `mmCP_RB_BASE` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:28:11
+   |
+28 | pub const mmCP_RB_BASE: usize = 0x0000_3060;
+   |           ^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB_BASE`
+
+warning: constant `mmCP_RB_BASE_HI` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:29:11
+   |
+29 | pub const mmCP_RB_BASE_HI: usize = 0x0000_3064;
+   |           ^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB_BASE_HI`
+
+warning: constant `mmSDMA0_RB_CNTL` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:30:11
+   |
+30 | pub const mmSDMA0_RB_CNTL: usize = 0x0000_3800;
+   |           ^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_RB_CNTL`
+
+warning: constant `mmSDMA0_IB_OFFSET` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:31:11
+   |
+31 | pub const mmSDMA0_IB_OFFSET: usize = 0x0000_3808;
+   |           ^^^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_IB_OFFSET`
+
+warning: constant `mmSDMA0_IB_BASE` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:32:11
+   |
+32 | pub const mmSDMA0_IB_BASE: usize = 0x0000_380C;
+   |           ^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_IB_BASE`
+
+warning: constant `mmSDMA0_IB_BASE_HI` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:33:11
+   |
+33 | pub const mmSDMA0_IB_BASE_HI: usize = 0x0000_3810;
+   |           ^^^^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_IB_BASE_HI`
+
+warning: `aster-drm` (lib) generated 16 warnings (run `cargo fix --lib -p aster-drm` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-16-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.vmx [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.pcid [bit 17]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.erms [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.invpcid [bit 10]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512f [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512dq [bit 17]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.clwb [bit 24]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512cd [bit 28]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512bw [bit 30]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512vl [bit 31]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512vbmi [bit 1]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.umip [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.pku [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512vbmi2 [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.gfni [bit 8]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.vaes [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.vpclmulqdq [bit 10]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512vnni [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512bitalg [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512-vpopcntdq [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.la57 [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EDX.spec-ctrl [bit 26]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EDX.ssbd [bit 31]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=80000008h].EBX.wbnoinvd [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-vintr-pending [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-tsc-offset [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-hlt-exit [bit 7]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-invlpg-exit [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-mwait-exit [bit 10]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-rdpmc-exit [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-rdtsc-exit [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr3-load-noexit [bit 15]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr3-store-noexit [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr8-load-exit [bit 19]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr8-store-exit [bit 20]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-flexpriority [bit 21]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-vnmi-pending [bit 22]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-movdr-exit [bit 23]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-io-exit [bit 24]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-io-bitmap [bit 25]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-mtf [bit 27]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-msr-bitmap [bit 28]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-monitor-exit [bit 29]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-pause-exit [bit 30]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-secondary-ctls [bit 31]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-xapic [bit 0]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-ept [bit 1]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-desc-exit [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-rdtscp-exit [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-x2apic [bit 4]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-vpid [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-wbinvd-exit [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-unrestricted-guest [bit 7]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-register [bit 8]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-vid [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-rdrand-exit [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-invpcid-exit [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-vmfunc [bit 13]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-shadow-vmcs [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-intr-exit [bit 0]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-nmi-exit [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-vnmi [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-preemption-timer [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-posted-intr [bit 7]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-nosave-debugctl [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-load-perf-global-ctrl [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-ack-intr [bit 15]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-save-pat [bit 18]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-load-pat [bit 19]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-save-efer [bit 20]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-load-efer [bit 21]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-save-preemption-timer [bit 22]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-noload-debugctl [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-ia32e-mode [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-load-perf-global-ctrl [bit 13]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-load-pat [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-load-efer [bit 15]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(485h).vmx-store-lma [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(485h).vmx-activity-hlt [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(485h).vmx-vmwrite-vmexit-fields [bit 29]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-ept-execonly [bit 0]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-page-walk-4 [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch) [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-ept-2mb [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-ept-1gb [bit 17]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept [bit 20]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-eptad [bit 21]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-single-context [bit 25]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-all-context [bit 26]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invvpid [bit 32]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invvpid-single-addr [bit 40]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-single-context [bit 41]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invvpid-all-context [bit 42]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-single-context-noglobals [bit 43]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(480h).vmx-ins-outs [bit 54]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(480h).vmx-true-ctls [bit 55]
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[8;042;160t0[2J[01;01H[2J[01;01H[8;056;240t0[2J[01;01H[2J[01;01H[8;042;160t0[2J[01;01H[2J[01;01H[8;056;240t0[2J[01;01HBdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+WARNING: no console will be available to OS
+e

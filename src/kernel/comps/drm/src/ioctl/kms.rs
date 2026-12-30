@@ -1,0 +1,1823 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use alloc::{sync::Arc, vec, vec::Vec};
+
+use aster_core::prelude::*;
+use aster_util::fixed_str::FixedCStr;
+use int_to_c_enum::TryFromInt;
+use ostd::mm::VmIo;
+use ostd_pod::Pod;
+
+use crate::{
+    device::DrmFeatures,
+    file::{DrmClientCaps, DrmFile},
+    ioctl::ioctl_defs,
+    kms::{
+        display_mode::{DrmDisplayMode, DrmModeInfo},
+        modeset::{connector::DrmConnectorState, crtc::DrmCrtcState, plane::DrmPlaneState},
+        objects::{
+            DrmKmsObjectType, KmsObjectId, KmsObjectIndex,
+            connector::DrmConnector,
+            encoder::DrmEncoder,
+            framebuffer::{DrmFramebuffer, DrmFramebufferFlags},
+            plane::DrmPlaneType,
+            property::{
+                DRM_PROP_NAME_LEN, DrmPropertyAttachments, DrmPropertyFlags, DrmPropertyValueType,
+                blob::DrmPropertyBlob,
+            },
+        },
+        pixel_format::DrmPixelFormat,
+    },
+    utils::{DrmRect, DrmSize},
+};
+
+impl DrmFile {
+    pub(super) fn drm_set_client_cap(&self, cmd: ioctl_defs::SetClientCap) -> Result<i32> {
+        /// DRM client capabilities accepted by `DRM_IOCTL_SET_CLIENT_CAP`.
+        ///
+        /// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm.h#L791>.
+        #[repr(u64)]
+        #[derive(Debug, TryFromInt)]
+        enum DrmSetCapability {
+            Stereo3D = 0x1,
+            UniversalPlane = 0x2,
+            Atomic = 0x3,
+            AspectRatio = 0x4,
+            WritebackConnectors = 0x5,
+            CursorPlaneHotspot = 0x6,
+        }
+
+        let args: DrmSetClientCap = cmd.read()?;
+
+        let Ok(cap) = DrmSetCapability::try_from(args.capability) else {
+            return Err(errno!(EINVAL, "the DRM client capability is unknown"));
+        };
+
+        match cap {
+            DrmSetCapability::Stereo3D => self.set_client_caps(
+                DrmClientCaps::STEREO_3D,
+                parse_boolean_capability(args.value)?,
+            ),
+            DrmSetCapability::UniversalPlane => self.set_client_caps(
+                DrmClientCaps::UNIVERSAL_PLANES,
+                parse_boolean_capability(args.value)?,
+            ),
+            DrmSetCapability::Atomic => self.set_client_caps(
+                DrmClientCaps::ATOMIC,
+                parse_boolean_capability(args.value)?,
+            ),
+            DrmSetCapability::AspectRatio => self.set_client_caps(
+                DrmClientCaps::ASPECT_RATIO,
+                parse_boolean_capability(args.value)?,
+            ),
+            DrmSetCapability::WritebackConnectors => {
+                if !self.has_client_caps(DrmClientCaps::ATOMIC) {
+                    return Err(errno!(
+                        EINVAL,
+                        "the atomic DRM client capability must be enabled before writeback connectors"
+                    ));
+                }
+
+                self.set_client_caps(
+                    DrmClientCaps::WRITEBACK_CONNECTORS,
+                    parse_boolean_capability(args.value)?,
+                );
+            }
+            DrmSetCapability::CursorPlaneHotspot => {
+                if !self.device().has_features(DrmFeatures::CURSOR_HOTSPOT) {
+                    return Err(errno!(
+                        EOPNOTSUPP,
+                        "the DRM device lacks cursor hotspot support"
+                    ));
+                }
+
+                if !self.has_client_caps(DrmClientCaps::ATOMIC) {
+                    return Err(errno!(
+                        EINVAL,
+                        "the atomic DRM client capability must be enabled before cursor hotspots"
+                    ));
+                }
+
+                self.set_client_caps(
+                    DrmClientCaps::CURSOR_PLANE_HOTSPOT,
+                    parse_boolean_capability(args.value)?,
+                );
+            }
+        }
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_get_resources(&self, cmd: ioctl_defs::ModeGetResources) -> Result<i32> {
+        cmd.with_data_ptr(|args_ptr| {
+            let mut args: DrmModeGetResources = args_ptr.read()?;
+
+            let kms_ops = self.device().as_kms_ops().unwrap();
+            let kms = kms_ops.kms();
+            let mode_config = kms.mode_config();
+            let static_objects = kms.object_store().static_objects();
+
+            let crtc_ids = static_objects.collect_sorted_crtc_ids();
+            let encoder_ids = static_objects.collect_sorted_encoder_ids();
+            let connector_ids = static_objects.collect_sorted_connector_ids();
+
+            let framebuffer_ids = self.framebuffer_ids();
+
+            copy_array_to_user(args_ptr.vm(), args.crtc_id_ptr, args.count_crtcs, &crtc_ids)?;
+            copy_array_to_user(
+                args_ptr.vm(),
+                args.encoder_id_ptr,
+                args.count_encoders,
+                &encoder_ids,
+            )?;
+            copy_array_to_user(
+                args_ptr.vm(),
+                args.connector_id_ptr,
+                args.count_connectors,
+                &connector_ids,
+            )?;
+            copy_array_to_user(
+                args_ptr.vm(),
+                args.fb_id_ptr,
+                args.count_fbs,
+                &framebuffer_ids,
+            )?;
+
+            args.count_crtcs = crtc_ids.len() as u32;
+            args.count_encoders = encoder_ids.len() as u32;
+            args.count_connectors = connector_ids.len() as u32;
+            args.count_fbs = framebuffer_ids.len() as u32;
+
+            let min_size = mode_config.min_fb_size();
+            let max_size = mode_config.max_fb_size();
+            args.min_width = min_size.width();
+            args.max_width = max_size.width();
+            args.min_height = min_size.height();
+            args.max_height = max_size.height();
+
+            args_ptr.write(&args)?;
+
+            Ok(())
+        })?;
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_get_crtc(&self, cmd: ioctl_defs::ModeGetCrtc) -> Result<i32> {
+        let mut args: DrmModeCrtc = cmd.read()?;
+
+        let kms_ops = self.device().as_kms_ops().unwrap();
+        let kms = kms_ops.kms();
+        let static_objects = kms.object_store().static_objects();
+
+        let crtc = static_objects
+            .lookup_crtc_by_id(args.crtc_id)
+            .ok_or(Errno::ENOENT)?;
+        args.gamma_size = crtc.gamma_size();
+
+        let primary_plane = crtc.primary_plane().upgrade().ok_or(Errno::ENOENT)?;
+
+        let modeset_state = kms.modeset_state().lock();
+        let crtc_state = modeset_state.crtc_state(crtc.index());
+
+        if let Some(mode) = crtc_state.display_mode() {
+            args.mode = DrmModeInfo::try_from(mode)?;
+            args.mode_valid = 1;
+        } else {
+            args.mode_valid = 0;
+        };
+
+        let plane_state = modeset_state.plane_state(primary_plane.index());
+        // TODO: Convert source coordinates from 16.16 fixed-point once supported.
+        args.x = plane_state.source_rect().x();
+        args.y = plane_state.source_rect().y();
+
+        let fb_id = plane_state
+            .framebuffer()
+            .map_or(0, |framebuffer| framebuffer.id());
+        args.fb_id = fb_id;
+        drop(modeset_state);
+
+        cmd.write(&args)?;
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_set_crtc(&self, cmd: ioctl_defs::ModeSetCrtc) -> Result<i32> {
+        let args: DrmModeCrtc = cmd.read()?;
+
+        let kms_ops = self.device().as_kms_ops().unwrap();
+        let kms = kms_ops.kms();
+        let object_store = kms.object_store();
+        let static_objects = object_store.static_objects();
+        let dynamic_objects = object_store.dynamic_objects();
+
+        // SETCRTC either configures a display mode or disables the CRTC and clears its state.
+        // Enabling requires a framebuffer and connectors; disabling requires no connectors.
+        let display_mode: Option<DrmDisplayMode> = (args.mode_valid != 0)
+            .then(|| args.mode.try_into())
+            .transpose()?;
+
+        if display_mode.is_none() && args.count_connectors != 0 {
+            return Err(errno!(EINVAL, "disabling a CRTC requires no connectors"));
+        }
+
+        if display_mode.is_some() && (args.count_connectors == 0 || args.fb_id == 0) {
+            return Err(errno!(
+                EINVAL,
+                "enabling a CRTC requires connectors and a framebuffer"
+            ));
+        }
+
+        // This check only prevents an excessively large allocation for the connector ID array below.
+        let connector_count = static_objects.connectors().count();
+        if args.count_connectors as usize > connector_count {
+            return Err(errno!(EINVAL, "too many connectors for SETCRTC"));
+        }
+
+        let connector_ids = cmd.with_data_ptr(|args_ptr| {
+            copy_array_from_user(
+                args_ptr.vm(),
+                args.set_connectors_ptr,
+                args.count_connectors,
+            )
+        })?;
+
+        let crtc = static_objects
+            .lookup_crtc_by_id(args.crtc_id)
+            .ok_or(Errno::ENOENT)?;
+        let primary_plane = crtc.primary_plane().upgrade().ok_or(Errno::ENOENT)?;
+
+        // Hold this lock for the rest of the ioctl to serialize state-dependent
+        // validation, driver configuration, and state updates with other modesets.
+        let mut modeset_state = kms.modeset_state().lock();
+        let framebuffer = if display_mode.is_none() {
+            None
+        } else if args.fb_id == u32::MAX {
+            // SETCRTC uses -1 to request the primary plane's currently bound framebuffer.
+            let Some(framebuffer) = modeset_state
+                .plane_state(primary_plane.index())
+                .framebuffer()
+                .cloned()
+            else {
+                return Err(errno!(
+                    EINVAL,
+                    "the CRTC has no current framebuffer to reuse"
+                ));
+            };
+            Some(framebuffer)
+        } else {
+            Some(
+                dynamic_objects
+                    .lock()
+                    .lookup_framebuffer(args.fb_id)
+                    .ok_or(Errno::ENOENT)?,
+            )
+        };
+        let source_rect = display_mode.map_or_else(DrmRect::default, |mode| {
+            DrmRect::new(args.x, args.y, mode.hdisplay(), mode.vdisplay())
+        });
+        let mut matched_connector_encoders: Vec<(&Arc<DrmConnector>, &Arc<DrmEncoder>)> =
+            Vec::with_capacity(connector_ids.len());
+
+        if display_mode.is_some() {
+            // Validate the scanout format and bounds before changing the driver configuration.
+            let framebuffer = framebuffer
+                .as_ref()
+                .expect("an enabled CRTC has a framebuffer");
+            if !primary_plane
+                .pixel_formats()
+                .contains(&framebuffer.pixel_format())
+            {
+                return Err(errno!(
+                    EINVAL,
+                    "the DRM framebuffer format is unsupported by the primary plane"
+                ));
+            }
+
+            let framebuffer_size = framebuffer.size();
+            if !DrmRect::new(0, 0, framebuffer_size.width(), framebuffer_size.height())
+                .contains_rect(&source_rect)
+            {
+                return Err(errno!(
+                    EINVAL,
+                    "the CRTC scanout rectangle exceeds the DRM framebuffer"
+                ));
+            }
+
+            // Build the replacement routing without changing the current associations.
+            let crtc_index = crtc.index().get();
+            for connector_id in &connector_ids {
+                let connector = static_objects
+                    .lookup_connector_by_id(*connector_id)
+                    .ok_or(Errno::ENOENT)?;
+
+                if matched_connector_encoders
+                    .iter()
+                    .any(|(previously_matched_connector, _)| {
+                        Arc::ptr_eq(previously_matched_connector, connector)
+                    })
+                {
+                    return Err(errno!(EINVAL, "a DRM connector is specified twice"));
+                }
+
+                // Encoders may move from another CRTC, but each must be unique and
+                // support cloning with every other encoder selected for this request.
+                let Some(matched_encoder) =
+                    connector
+                        .possible_encoders()
+                        .iter_ones()
+                        .find_map(|encoder_index| {
+                            let candidate_encoder = static_objects
+                                .lookup_encoder_by_index(KmsObjectIndex::new(encoder_index))?;
+                            if !candidate_encoder.possible_crtcs()[crtc_index] {
+                                return None;
+                            }
+                            let compatible = matched_connector_encoders.iter().all(
+                                |(_, previously_matched_encoder)| {
+                                    !Arc::ptr_eq(candidate_encoder, previously_matched_encoder)
+                                        && candidate_encoder.possible_clones()
+                                            [previously_matched_encoder.index().get()]
+                                        && previously_matched_encoder.possible_clones()
+                                            [candidate_encoder.index().get()]
+                                },
+                            );
+                            compatible.then_some(candidate_encoder)
+                        })
+                else {
+                    return Err(errno!(
+                        EINVAL,
+                        "the connector has no encoder compatible with the requested routing"
+                    ));
+                };
+
+                matched_connector_encoders.push((connector, matched_encoder));
+            }
+        }
+
+        // Apply the driver configuration before publishing the matching core state.
+        kms_ops.set_crtc(crtc.index(), framebuffer.as_deref(), source_rect)?;
+
+        // Remove the previous routing before attaching the replacement connectors.
+        let crtc_ref = Arc::downgrade(crtc);
+        for connector in static_objects.connectors() {
+            if modeset_state
+                .connector_state(connector.index())
+                .crtc()
+                .ptr_eq(&crtc_ref)
+            {
+                modeset_state.set_connector_state(connector.index(), DrmConnectorState::default());
+            }
+        }
+
+        if let Some(display_mode) = display_mode {
+            modeset_state.set_crtc_state(crtc.index(), DrmCrtcState::new(display_mode));
+            modeset_state.set_plane_state(
+                primary_plane.index(),
+                DrmPlaneState::new(
+                    source_rect,
+                    DrmRect::new(0, 0, display_mode.hdisplay(), display_mode.vdisplay()),
+                    framebuffer,
+                    crtc_ref,
+                ),
+            );
+            for (connector, encoder) in matched_connector_encoders {
+                modeset_state.set_connector_state(
+                    connector.index(),
+                    DrmConnectorState::new(Arc::downgrade(crtc), Arc::downgrade(encoder)),
+                );
+            }
+        } else {
+            modeset_state.set_crtc_state(crtc.index(), DrmCrtcState::default());
+            modeset_state.set_plane_state(primary_plane.index(), DrmPlaneState::default());
+        }
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_atomic(&self, cmd: ioctl_defs::ModeAtomic) -> Result<i32> {
+        let args: DrmModeAtomic = cmd.read()?;
+        if !self.has_client_caps(DrmClientCaps::ATOMIC) {
+            return Err(errno!(
+                EACCES,
+                "the atomic DRM client capability is not enabled"
+            ));
+        }
+
+        const FLAG_PAGE_FLIP_EVENT: u32 = 0x01;
+        const FLAG_PAGE_FLIP_ASYNC: u32 = 0x02;
+        const FLAG_TEST_ONLY: u32 = 0x0100;
+        const FLAG_NONBLOCK: u32 = 0x0200;
+        const FLAG_ALLOW_MODESET: u32 = 0x0400;
+        const ALLOWED_FLAGS: u32 = FLAG_PAGE_FLIP_EVENT
+            | FLAG_PAGE_FLIP_ASYNC
+            | FLAG_TEST_ONLY
+            | FLAG_NONBLOCK
+            | FLAG_ALLOW_MODESET;
+
+        if args.flags & !ALLOWED_FLAGS != 0 {
+            return Err(errno!(EINVAL, "the atomic DRM request has unknown flags"));
+        }
+        if args.reserved != 0 {
+            return Err(errno!(EINVAL, "the atomic DRM reserved field must be zero"));
+        }
+        if args.count_objs == 0 {
+            return Err(errno!(EINVAL, "the atomic DRM request has no objects"));
+        }
+
+        let test_only = args.flags & FLAG_TEST_ONLY != 0;
+
+        let (object_ids, count_props, prop_ids, prop_values) = cmd.with_data_ptr(|args_ptr| {
+            let vm = args_ptr.vm();
+            let object_ids: Vec<u32> =
+                copy_array_from_user(vm, args.objs_ptr, args.count_objs)?;
+            let count_props: Vec<u32> =
+                copy_array_from_user(vm, args.count_props_ptr, args.count_objs)?;
+            let mut total_props: usize = 0;
+            for count in &count_props {
+                total_props = total_props
+                    .checked_add(*count as usize)
+                    .ok_or(Errno::EINVAL)?;
+            }
+            let total_props = u32::try_from(total_props).map_err(|_| Errno::EINVAL)?;
+            let prop_ids: Vec<u32> = copy_array_from_user(vm, args.props_ptr, total_props)?;
+            let prop_values: Vec<u64> =
+                copy_array_from_user(vm, args.prop_values_ptr, total_props)?;
+            Ok((object_ids, count_props, prop_ids, prop_values))
+        })?;
+
+        let kms_ops = self.device().as_kms_ops().unwrap();
+        let kms = kms_ops.kms();
+        let object_store = kms.object_store();
+        let static_objects = object_store.static_objects();
+        let dynamic_objects = object_store.dynamic_objects();
+
+        #[derive(Clone, Copy, Debug, Default)]
+        struct PlaneChanges {
+            fb_id: Option<u64>,
+            crtc_id: Option<u64>,
+            src_x: Option<u64>,
+            src_y: Option<u64>,
+            src_w: Option<u64>,
+            src_h: Option<u64>,
+            crtc_x: Option<u64>,
+            crtc_y: Option<u64>,
+            crtc_w: Option<u64>,
+            crtc_h: Option<u64>,
+        }
+        #[derive(Clone, Copy, Debug, Default)]
+        struct CrtcChanges {
+            active: Option<u64>,
+            mode_id: Option<u64>,
+        }
+        #[derive(Clone, Copy, Debug, Default)]
+        struct ConnectorChanges {
+            crtc_id: Option<u64>,
+        }
+
+        let plane_count = static_objects.planes().count();
+        let crtc_count = static_objects.crtcs().count();
+        let connector_count = static_objects.connectors().count();
+        let mut plane_changes = vec![PlaneChanges::default(); plane_count];
+        let mut plane_touched = vec![false; plane_count];
+        let mut crtc_changes = vec![CrtcChanges::default(); crtc_count];
+        let mut crtc_touched = vec![false; crtc_count];
+        let mut connector_changes = vec![ConnectorChanges::default(); connector_count];
+
+        let mut prop_cursor = 0usize;
+        for (object_index, object_id) in object_ids.iter().enumerate() {
+            let object_id = *object_id;
+            let num_props = count_props[object_index] as usize;
+            if prop_cursor + num_props > prop_ids.len() {
+                return Err(errno!(EINVAL, "the atomic DRM property arrays are truncated"));
+            }
+
+            let check_attached = |attachments: &DrmPropertyAttachments, prop_id: u32| -> Result<()> {
+                let Some(attachment) = attachments
+                    .attachments()
+                    .iter()
+                    .find(|attachment| attachment.property().id() == prop_id)
+                else {
+                    return Err(errno!(
+                        EINVAL,
+                        "the DRM property is not attached to the object"
+                    ));
+                };
+                if attachment
+                    .property()
+                    .flags()
+                    .contains(DrmPropertyFlags::IMMUTABLE)
+                {
+                    return Err(errno!(EINVAL, "the DRM property is immutable"));
+                }
+                Ok(())
+            };
+
+            if let Some(plane) = static_objects.lookup_plane_by_id(object_id) {
+                let idx = plane.index().get();
+                for _ in 0..num_props {
+                    let prop_id = prop_ids[prop_cursor];
+                    let value = prop_values[prop_cursor];
+                    prop_cursor += 1;
+                    check_attached(plane.properties(), prop_id)?;
+                    let property = static_objects
+                        .lookup_property(prop_id)
+                        .ok_or(Errno::ENOENT)?;
+                    let name = property
+                        .name()
+                        .as_str()
+                        .map_err(|_| errno!(EINVAL, "the DRM property name is not UTF-8"))?;
+                    let changes = &mut plane_changes[idx];
+                    match name {
+                        "FB_ID" => changes.fb_id = Some(value),
+                        "CRTC_ID" => changes.crtc_id = Some(value),
+                        "SRC_X" => changes.src_x = Some(value),
+                        "SRC_Y" => changes.src_y = Some(value),
+                        "SRC_W" => changes.src_w = Some(value),
+                        "SRC_H" => changes.src_h = Some(value),
+                        "CRTC_X" => changes.crtc_x = Some(value),
+                        "CRTC_Y" => changes.crtc_y = Some(value),
+                        "CRTC_W" => changes.crtc_w = Some(value),
+                        "CRTC_H" => changes.crtc_h = Some(value),
+                        _ => return Err(errno!(EINVAL, "unsupported atomic plane property")),
+                    }
+                    plane_touched[idx] = true;
+                }
+            } else if let Some(crtc) = static_objects.lookup_crtc_by_id(object_id) {
+                let idx = crtc.index().get();
+                for _ in 0..num_props {
+                    let prop_id = prop_ids[prop_cursor];
+                    let value = prop_values[prop_cursor];
+                    prop_cursor += 1;
+                    check_attached(crtc.properties(), prop_id)?;
+                    let property = static_objects
+                        .lookup_property(prop_id)
+                        .ok_or(Errno::ENOENT)?;
+                    let name = property
+                        .name()
+                        .as_str()
+                        .map_err(|_| errno!(EINVAL, "the DRM property name is not UTF-8"))?;
+                    let changes = &mut crtc_changes[idx];
+                    match name {
+                        "ACTIVE" => {
+                            if value > 1 {
+                                return Err(errno!(EINVAL, "ACTIVE must be zero or one"));
+                            }
+                            changes.active = Some(value);
+                        }
+                        "MODE_ID" => changes.mode_id = Some(value),
+                        _ => return Err(errno!(EINVAL, "unsupported atomic CRTC property")),
+                    }
+                    crtc_touched[idx] = true;
+                }
+            } else if let Some(connector) = static_objects.lookup_connector_by_id(object_id) {
+                let idx = connector.index().get();
+                for _ in 0..num_props {
+                    let prop_id = prop_ids[prop_cursor];
+                    let value = prop_values[prop_cursor];
+                    prop_cursor += 1;
+                    check_attached(connector.properties(), prop_id)?;
+                    let property = static_objects
+                        .lookup_property(prop_id)
+                        .ok_or(Errno::ENOENT)?;
+                    let name = property
+                        .name()
+                        .as_str()
+                        .map_err(|_| errno!(EINVAL, "the DRM property name is not UTF-8"))?;
+                    match name {
+                        "CRTC_ID" => connector_changes[idx].crtc_id = Some(value),
+                        _ => return Err(errno!(EINVAL, "unsupported atomic connector property")),
+                    }
+                }
+            } else if static_objects.lookup_encoder_by_id(object_id).is_some() {
+                return Err(errno!(EINVAL, "the DRM encoder has no property table"));
+            } else {
+                return Err(errno!(ENOENT, "the DRM atomic object does not exist"));
+            }
+        }
+
+        let mut modeset_state = kms.modeset_state().lock();
+        let mut state = modeset_state.clone();
+
+        // Apply CRTC mode/active changes to the proposed state.
+        let mut driver_crtcs = vec![false; crtc_count];
+        for crtc_idx in 0..crtc_count {
+            if !crtc_touched[crtc_idx] {
+                continue;
+            }
+            let changes = crtc_changes[crtc_idx];
+            let crtc_index = KmsObjectIndex::new(crtc_idx);
+            let current_mode = state.crtc_state(crtc_index).display_mode();
+            let active = changes
+                .active
+                .map_or(current_mode.is_some(), |value| value != 0);
+            let mode = match changes.mode_id {
+                Some(0) | None => current_mode,
+                Some(blob_id) => {
+                    let blob = object_store
+                        .lookup_property_blob(blob_id as u32)
+                        .ok_or(Errno::ENOENT)?;
+                    let mode_info = DrmModeInfo::from_bytes(blob.data())?;
+                    Some(DrmDisplayMode::try_from(mode_info)?)
+                }
+            };
+            if active {
+                let mode = mode.ok_or_else(|| {
+                    errno!(EINVAL, "enabling a CRTC requires a valid mode blob")
+                })?;
+                state.set_crtc_state(crtc_index, DrmCrtcState::new(mode));
+            } else {
+                state.set_crtc_state(crtc_index, DrmCrtcState::default());
+                // Clear the primary plane when the CRTC is disabled, unless
+                // the same request also updates that plane.
+                if let Some(crtc) = static_objects
+                    .crtcs()
+                    .find(|crtc| crtc.index() == crtc_index)
+                {
+                    if let Some(primary) = crtc.primary_plane().upgrade() {
+                        if !plane_touched[primary.index().get()] {
+                            state.set_plane_state(primary.index(), DrmPlaneState::default());
+                        }
+                    }
+                }
+            }
+            driver_crtcs[crtc_idx] = true;
+        }
+
+        // Apply plane changes to the proposed state.
+        for plane_idx in 0..plane_count {
+            if !plane_touched[plane_idx] {
+                continue;
+            }
+            let plane_index = KmsObjectIndex::new(plane_idx);
+            let plane = static_objects
+                .planes()
+                .find(|plane| plane.index() == plane_index)
+                .ok_or(Errno::ENOENT)?;
+            let changes = plane_changes[plane_idx];
+            let current = state.plane_state(plane_index);
+            let current_fb_id = current.framebuffer().map_or(0, |fb| fb.id() as u64);
+            let current_crtc_id = current
+                .crtc()
+                .upgrade()
+                .map_or(0, |crtc| crtc.id() as u64);
+            let fb_id = changes.fb_id.unwrap_or(current_fb_id);
+            let crtc_id = changes.crtc_id.unwrap_or(current_crtc_id);
+
+            if fb_id == 0 {
+                if crtc_id != 0 {
+                    return Err(errno!(
+                        EINVAL,
+                        "a plane without a framebuffer cannot have a CRTC"
+                    ));
+                }
+                state.set_plane_state(plane_index, DrmPlaneState::default());
+                if current_crtc_id != 0 {
+                    if let Some(crtc) = static_objects
+                        .lookup_crtc_by_id(current_crtc_id as u32)
+                    {
+                        driver_crtcs[crtc.index().get()] = true;
+                    }
+                }
+                continue;
+            }
+
+            let framebuffer = dynamic_objects
+                .lock()
+                .lookup_framebuffer(fb_id as u32)
+                .ok_or(Errno::ENOENT)?;
+            let crtc = static_objects
+                .lookup_crtc_by_id(crtc_id as u32)
+                .ok_or(Errno::ENOENT)?;
+            if !plane.possible_crtcs()[crtc.index().get()] {
+                return Err(errno!(
+                    EINVAL,
+                    "the DRM plane cannot drive the requested CRTC"
+                ));
+            }
+            if !plane.pixel_formats().contains(&framebuffer.pixel_format()) {
+                return Err(errno!(
+                    EINVAL,
+                    "the DRM plane does not support the framebuffer format"
+                ));
+            }
+
+            let current_source = current.source_rect();
+            let fixed_to_u32 = |value: u64| -> Result<u32> {
+                let pixels = value >> 16;
+                u32::try_from(pixels)
+                    .map_err(|_| errno!(EINVAL, "the atomic source coordinate is too large"))
+            };
+            let source_x = match changes.src_x {
+                Some(value) => fixed_to_u32(value)?,
+                None => current_source.x(),
+            };
+            let source_y = match changes.src_y {
+                Some(value) => fixed_to_u32(value)?,
+                None => current_source.y(),
+            };
+            let source_w = match changes.src_w {
+                Some(value) => fixed_to_u32(value)?,
+                None => current_source.width(),
+            };
+            let source_h = match changes.src_h {
+                Some(value) => fixed_to_u32(value)?,
+                None => current_source.height(),
+            };
+            if source_w == 0 || source_h == 0 {
+                return Err(errno!(EINVAL, "the atomic source rectangle is empty"));
+            }
+            let source_rect = DrmRect::new(source_x, source_y, source_w, source_h);
+            let framebuffer_size = framebuffer.size();
+            if !DrmRect::new(0, 0, framebuffer_size.width(), framebuffer_size.height())
+                .contains_rect(&source_rect)
+            {
+                return Err(errno!(
+                    EINVAL,
+                    "the atomic source rectangle exceeds the framebuffer"
+                ));
+            }
+
+            let signed_u32 = |value: u64, what: &str| -> Result<u32> {
+                let signed = value as i32;
+                if signed < 0 {
+                    return Err(errno!(
+                        EINVAL,
+                        format_args!("{what} must not be negative")
+                    ));
+                }
+                Ok(signed as u32)
+            };
+            let current_crtc_rect = current.crtc_rect();
+            let crtc_x = match changes.crtc_x {
+                Some(value) => signed_u32(value, "CRTC_X")?,
+                None => current_crtc_rect.x(),
+            };
+            let crtc_y = match changes.crtc_y {
+                Some(value) => signed_u32(value, "CRTC_Y")?,
+                None => current_crtc_rect.y(),
+            };
+            let crtc_w = match changes.crtc_w {
+                Some(value) => u32::try_from(value)
+                    .map_err(|_| errno!(EINVAL, "the atomic CRTC width is too large"))?,
+                None => current_crtc_rect.width(),
+            };
+            let crtc_h = match changes.crtc_h {
+                Some(value) => u32::try_from(value)
+                    .map_err(|_| errno!(EINVAL, "the atomic CRTC height is too large"))?,
+                None => current_crtc_rect.height(),
+            };
+            let crtc_rect = DrmRect::new(crtc_x, crtc_y, crtc_w, crtc_h);
+            state.set_plane_state(
+                plane_index,
+                DrmPlaneState::new(
+                    source_rect,
+                    crtc_rect,
+                    Some(framebuffer),
+                    Arc::downgrade(crtc),
+                ),
+            );
+            driver_crtcs[crtc.index().get()] = true;
+        }
+
+        // Apply connector routing changes.
+        for connector_idx in 0..connector_count {
+            let Some(crtc_id) = connector_changes[connector_idx].crtc_id else {
+                continue;
+            };
+            let connector_index = KmsObjectIndex::new(connector_idx);
+            let connector = static_objects
+                .connectors()
+                .find(|connector| connector.index() == connector_index)
+                .ok_or(Errno::ENOENT)?;
+            if crtc_id == 0 {
+                state.set_connector_state(connector_index, DrmConnectorState::default());
+                continue;
+            }
+            let crtc = static_objects
+                .lookup_crtc_by_id(crtc_id as u32)
+                .ok_or(Errno::ENOENT)?;
+            let encoder = connector
+                .possible_encoders()
+                .iter_ones()
+                .find_map(|encoder_index| {
+                    let encoder = static_objects
+                        .lookup_encoder_by_index(KmsObjectIndex::new(encoder_index))?;
+                    encoder.possible_crtcs()[crtc.index().get()].then_some(encoder)
+                })
+                .ok_or_else(|| {
+                    errno!(
+                        EINVAL,
+                        "the DRM connector has no encoder for the requested CRTC"
+                    )
+                })?;
+            state.set_connector_state(
+                connector_index,
+                DrmConnectorState::new(Arc::downgrade(crtc), Arc::downgrade(encoder)),
+            );
+        }
+
+        // Configure the driver and publish the state only after validation.
+        for crtc_idx in 0..crtc_count {
+            if !driver_crtcs[crtc_idx] {
+                continue;
+            }
+            let crtc_index = KmsObjectIndex::new(crtc_idx);
+            let crtc = static_objects
+                .crtcs()
+                .find(|crtc| crtc.index() == crtc_index)
+                .ok_or(Errno::ENOENT)?;
+            let primary = crtc.primary_plane().upgrade().ok_or(Errno::ENOENT)?;
+            let plane_state = state.plane_state(primary.index());
+            let framebuffer = plane_state.framebuffer().cloned();
+
+            if state.crtc_state(crtc_index).display_mode().is_some() {
+                let Some(framebuffer) = framebuffer.as_ref() else {
+                    return Err(errno!(
+                        EINVAL,
+                        "an active CRTC requires a primary plane framebuffer"
+                    ));
+                };
+                if !primary
+                    .pixel_formats()
+                    .contains(&framebuffer.pixel_format())
+                {
+                    return Err(errno!(
+                        EINVAL,
+                        "the DRM framebuffer format is unsupported by the primary plane"
+                    ));
+                }
+            }
+
+            if !test_only {
+                kms_ops.set_crtc(crtc_index, framebuffer.as_deref(), plane_state.source_rect())?;
+            }
+        }
+
+        if !test_only {
+            *modeset_state = state;
+        }
+
+        if !test_only && args.flags & FLAG_PAGE_FLIP_EVENT != 0 {
+            for crtc_idx in 0..crtc_count {
+                if !driver_crtcs[crtc_idx] {
+                    continue;
+                }
+                let crtc_index = KmsObjectIndex::new(crtc_idx);
+                if let Some(crtc) = static_objects
+                    .crtcs()
+                    .find(|crtc| crtc.index() == crtc_index)
+                {
+                    self.queue_flip_event(args.user_data, crtc.id());
+                }
+            }
+        }
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_get_encoder(&self, cmd: ioctl_defs::ModeGetEncoder) -> Result<i32> {
+        let mut args: DrmModeGetEncoder = cmd.read()?;
+
+        let kms_ops = self.device().as_kms_ops().unwrap();
+        let kms = kms_ops.kms();
+        let static_objects = kms.object_store().static_objects();
+
+        let encoder = static_objects
+            .lookup_encoder_by_id(args.encoder_id)
+            .ok_or(Errno::ENOENT)?;
+
+        args.crtc_id = {
+            let modeset_state = kms.modeset_state().lock();
+            let encoder_ref = Arc::downgrade(encoder);
+            let mut crtc_id = 0;
+
+            for connector in static_objects.connectors() {
+                let connector_state = modeset_state.connector_state(connector.index());
+
+                if !connector_state.encoder().ptr_eq(&encoder_ref) {
+                    continue;
+                }
+
+                if let Some(crtc) = connector_state.crtc().upgrade() {
+                    crtc_id = crtc.id();
+                }
+
+                break;
+            }
+
+            crtc_id
+        };
+        args.encoder_type = encoder.type_() as u32;
+        args.possible_crtcs = encoder.possible_crtcs().as_raw_slice()[0];
+        args.possible_clones = encoder.possible_clones().as_raw_slice()[0];
+
+        cmd.write(&args)?;
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_get_connector(&self, cmd: ioctl_defs::ModeGetConnector) -> Result<i32> {
+        cmd.with_data_ptr(|args_ptr| {
+            let mut args: DrmModeGetConnector = args_ptr.read()?;
+
+            let kms_ops = self.device().as_kms_ops().unwrap();
+            let kms = kms_ops.kms();
+            let static_objects = kms.object_store().static_objects();
+
+            // Linux treats `GETCONNECTOR` with `count_modes == 0` as a forced probe request.
+            // Only the DRM master is allowed to refresh the connector state in this path;
+            // non-master callers fall back to a read-only query.
+            if args.count_modes == 0 && self.is_master() {
+                let connector = static_objects
+                    .lookup_connector_by_id(args.connector_id)
+                    .cloned()
+                    .ok_or(Errno::ENOENT)?;
+                let probe_state = kms_ops.probe_connector(&connector)?;
+                connector.update_probe_state(probe_state);
+            }
+
+            let connector = static_objects
+                .lookup_connector_by_id(args.connector_id)
+                .ok_or(Errno::ENOENT)?;
+            args.connector_type = connector.type_() as u32;
+            args.connector_type_id = connector.type_index();
+            args.encoder_id = kms
+                .modeset_state()
+                .lock()
+                .connector_state(connector.index())
+                .encoder()
+                .upgrade()
+                .map_or(0, |encoder| encoder.id());
+
+            let possible_encoders = connector.possible_encoders();
+            let mut encoder_ids = Vec::with_capacity(possible_encoders.count_ones());
+            for index in possible_encoders.iter_ones() {
+                let encoder_index = KmsObjectIndex::new(index);
+                let encoder_id = static_objects
+                    .lookup_encoder_by_index(encoder_index)
+                    .map(|encoder| encoder.id())
+                    .ok_or(Errno::ENOENT)?;
+
+                encoder_ids.push(encoder_id);
+            }
+
+            let (prop_ids, prop_values) = self.visible_property_values(connector.properties());
+
+            let mode_info = {
+                let probe_state = connector.probe_state().lock();
+                let display_info = probe_state.display_info();
+                args.connection = probe_state.status() as u32;
+                args.mm_width = display_info.mm_width();
+                args.mm_height = display_info.mm_height();
+                args.subpixel = display_info.subpixel_order();
+
+                probe_state
+                    .display_modes()
+                    .iter()
+                    .copied()
+                    .map(DrmModeInfo::try_from)
+                    .collect::<Result<Vec<_>>>()?
+            };
+
+            copy_array_to_user(args_ptr.vm(), args.modes_ptr, args.count_modes, &mode_info)?;
+            copy_array_to_user(args_ptr.vm(), args.props_ptr, args.count_props, &prop_ids)?;
+            copy_array_to_user(
+                args_ptr.vm(),
+                args.prop_values_ptr,
+                args.count_props,
+                &prop_values,
+            )?;
+            copy_array_to_user(
+                args_ptr.vm(),
+                args.encoders_ptr,
+                args.count_encoders,
+                &encoder_ids,
+            )?;
+
+            args.count_encoders = encoder_ids.len() as u32;
+            args.count_modes = mode_info.len() as u32;
+            args.count_props = prop_ids.len() as u32;
+
+            args_ptr.write(&args)?;
+            Ok(())
+        })?;
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_get_property(&self, cmd: ioctl_defs::ModeGetProperty) -> Result<i32> {
+        let mut args: DrmModeGetProperty = cmd.read()?;
+
+        cmd.with_data_ptr(|args_ptr| {
+            let kms_ops = self.device().as_kms_ops().unwrap();
+            let static_objects = kms_ops.kms().object_store().static_objects();
+
+            let property = static_objects
+                .lookup_property(args.prop_id)
+                .ok_or(Errno::ENOENT)?;
+
+            let values = match property.value_type() {
+                DrmPropertyValueType::Range { min, max } => vec![*min, *max],
+                DrmPropertyValueType::SignedRange { min, max } => {
+                    vec![*min as u64, *max as u64]
+                }
+                DrmPropertyValueType::Enum(entries) | DrmPropertyValueType::Bitmask(entries) => {
+                    entries.iter().map(|entry| entry.value()).collect()
+                }
+                DrmPropertyValueType::Object(object_type) => vec![*object_type as u64],
+                DrmPropertyValueType::Plain | DrmPropertyValueType::Blob => vec![],
+            };
+            let enum_entries = match property.value_type() {
+                DrmPropertyValueType::Enum(entries) | DrmPropertyValueType::Bitmask(entries) => {
+                    entries.to_vec()
+                }
+                _ => Vec::new(),
+            };
+
+            args.name = *property.name();
+            args.flags = property.flags().bits();
+
+            copy_array_to_user(args_ptr.vm(), args.values_ptr, args.count_values, &values)?;
+            copy_array_to_user(
+                args_ptr.vm(),
+                args.enum_blob_ptr,
+                args.count_enum_blobs,
+                &enum_entries,
+            )?;
+
+            args.count_values = values.len() as u32;
+            args.count_enum_blobs = enum_entries.len() as u32;
+
+            args_ptr.write(&args)?;
+            Ok(())
+        })?;
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_get_blob(&self, cmd: ioctl_defs::ModeGetPropBlob) -> Result<i32> {
+        let mut args: DrmModeGetBlob = cmd.read()?;
+
+        cmd.with_data_ptr(|args_ptr| {
+            let kms_ops = self.device().as_kms_ops().unwrap();
+            let blob = match kms_ops
+                .kms()
+                .object_store()
+                .lookup_property_blob(args.blob_id)
+            {
+                Some(blob) => blob,
+                None => {
+                    ostd::warn!("drm: missing property blob {}", args.blob_id);
+                    return Err(errno!(ENOENT, "the DRM property blob does not exist"));
+                }
+            };
+
+            let data = blob.data();
+            if args.length != 0 && !data.is_empty() {
+                if args.data == 0 {
+                    return Err(errno!(EFAULT, "the DRM blob output pointer is null"));
+                }
+
+                let write_len = core::cmp::min(args.length as usize, data.len());
+                args_ptr
+                    .vm()
+                    .write_bytes(args.data as usize, &data[..write_len])?;
+            }
+
+            args.length = blob.len() as u32;
+            args_ptr.write(&args)?;
+            Ok(())
+        })?;
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_add_fb(&self, cmd: ioctl_defs::ModeAddFb) -> Result<i32> {
+        let mut args: DrmModeFbCmd = cmd.read()?;
+
+        let kms_ops = self.device().as_kms_ops().unwrap();
+        let kms = kms_ops.kms();
+        let mode_config = kms.mode_config();
+        let object_store = kms.object_store();
+        let static_objects = object_store.static_objects();
+        let dynamic_objects = object_store.dynamic_objects();
+
+        let min_size = mode_config.min_fb_size();
+        let max_size = mode_config.max_fb_size();
+        let size = DrmSize::new(args.width, args.height);
+
+        if !size.is_within(
+            min_size.width()..=max_size.width(),
+            min_size.height()..=max_size.height(),
+        ) {
+            return Err(errno!(
+                EINVAL,
+                "the DRM framebuffer dimensions are outside the supported range"
+            ));
+        }
+
+        let pixel_format = DrmPixelFormat::try_from((args.bpp, args.depth))?;
+        let supports_pixel_format = static_objects
+            .planes()
+            .any(|plane| plane.pixel_formats().contains(&pixel_format));
+        if !supports_pixel_format {
+            return Err(errno!(
+                EINVAL,
+                "no DRM plane supports the framebuffer pixel format"
+            ));
+        }
+
+        let gem_object = self.lookup_gem_object(args.handle)?;
+        let fb_id = object_store.alloc_object_id()?;
+        let framebuffer = Arc::new(DrmFramebuffer::new(
+            fb_id,
+            size,
+            pixel_format,
+            DrmFramebufferFlags::empty(),
+            args.pitch,
+            0,
+            0,
+            gem_object,
+            dynamic_objects,
+        )?);
+
+        args.fb_id = framebuffer.id();
+        cmd.write(&args)?;
+
+        dynamic_objects.lock().add_framebuffer(&framebuffer);
+        self.add_framebuffer(framebuffer);
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_add_fb2(&self, cmd: ioctl_defs::ModeAddFb2) -> Result<i32> {
+        let mut args: DrmModeFbCmd2 = cmd.read()?;
+
+        const DRM_MODE_FB_INTERLACED: u32 = 1 << 0;
+        const DRM_MODE_FB_MODIFIERS: u32 = 1 << 1;
+        if args.flags & !(DRM_MODE_FB_INTERLACED | DRM_MODE_FB_MODIFIERS) != 0 {
+            return Err(errno!(EINVAL, "the DRM framebuffer flags are invalid"));
+        }
+        if args.handles[1..].iter().any(|&h| h != 0)
+            || args.pitches[1..].iter().any(|&p| p != 0)
+            || args.offsets[1..].iter().any(|&o| o != 0)
+        {
+            return Err(errno!(EINVAL, "multi-plane DRM framebuffers are not supported"));
+        }
+
+        let modifier = args.modifier[0];
+        if modifier != 0 {
+            return Err(errno!(EINVAL, "the DRM format modifier is unsupported"));
+        }
+
+        let kms_ops = self.device().as_kms_ops().unwrap();
+        let kms = kms_ops.kms();
+        let mode_config = kms.mode_config();
+        let object_store = kms.object_store();
+        let static_objects = object_store.static_objects();
+        let dynamic_objects = object_store.dynamic_objects();
+
+        let min_size = mode_config.min_fb_size();
+        let max_size = mode_config.max_fb_size();
+        let size = DrmSize::new(args.width, args.height);
+        if !size.is_within(
+            min_size.width()..=max_size.width(),
+            min_size.height()..=max_size.height(),
+        ) {
+            return Err(errno!(
+                EINVAL,
+                "the DRM framebuffer dimensions are outside the supported range"
+            ));
+        }
+
+        let pixel_format = DrmPixelFormat::try_from(args.pixel_format)?;
+        let supports_pixel_format = static_objects
+            .planes()
+            .any(|plane| plane.pixel_formats().contains(&pixel_format));
+        if !supports_pixel_format {
+            return Err(errno!(
+                EINVAL,
+                "no DRM plane supports the framebuffer pixel format"
+            ));
+        }
+
+        let gem_object = self.lookup_gem_object(args.handles[0])?;
+        let fb_id = object_store.alloc_object_id()?;
+        let flags = DrmFramebufferFlags::from_bits_truncate(args.flags);
+        let framebuffer = Arc::new(DrmFramebuffer::new(
+            fb_id,
+            size,
+            pixel_format,
+            flags,
+            args.pitches[0],
+            args.offsets[0],
+            0,
+            gem_object,
+            dynamic_objects,
+        )?);
+
+        args.fb_id = framebuffer.id();
+        cmd.write(&args)?;
+
+        dynamic_objects.lock().add_framebuffer(&framebuffer);
+        self.add_framebuffer(framebuffer);
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_rm_fb(&self, cmd: ioctl_defs::ModeRmFb) -> Result<i32> {
+        let fb_id: KmsObjectId = cmd.read()?;
+        // TODO: Disable the affected display paths through the driver
+        // and synchronize the CRTC and routing states as needed.
+        let _ = self.remove_framebuffer(fb_id)?;
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_dirty_fb(&self, cmd: ioctl_defs::ModeDirtyFb) -> Result<i32> {
+        // TODO: Honor dirtyfb flags, color, and clip rectangles. For now,
+        // treat every dirtyfb request as a whole-framebuffer refresh.
+        let args: DrmModeFbDirtyCmd = cmd.read()?;
+
+        let kms_ops = self.device().as_kms_ops().unwrap();
+        let kms = kms_ops.kms();
+        let object_store = kms.object_store();
+        let static_objects = object_store.static_objects();
+        let dynamic_objects = object_store.dynamic_objects();
+
+        if (args.num_clips == 0) != (args.clips_ptr == 0) {
+            return Err(errno!(
+                EINVAL,
+                "the DRM clip count and pointer are inconsistent"
+            ));
+        }
+        if args.flags & DrmModeFbDirtyFlags::ANNOTATE_COPY.bits() != 0
+            && !args.num_clips.is_multiple_of(2)
+        {
+            return Err(errno!(
+                EINVAL,
+                "DRM copy annotation requires pairs of clip rectangles"
+            ));
+        }
+        const DRM_MODE_FB_DIRTY_MAX_CLIPS: u32 = 256;
+        if args.num_clips > DRM_MODE_FB_DIRTY_MAX_CLIPS {
+            return Err(errno!(EINVAL, "too many DRM clip rectangles"));
+        }
+
+        // Validate userspace access even though the refresh covers the whole framebuffer.
+        cmd.with_data_ptr(|args_ptr| {
+            copy_array_from_user::<DrmClipRect>(args_ptr.vm(), args.clips_ptr, args.num_clips)
+                .map(drop)
+        })?;
+
+        let framebuffer = dynamic_objects
+            .lock()
+            .lookup_framebuffer(args.fb_id)
+            .ok_or(Errno::ENOENT)?;
+
+        let modeset_state = kms.modeset_state().lock();
+        let source_rects = static_objects
+            .planes()
+            .filter_map(|plane| {
+                let plane_state = modeset_state.plane_state(plane.index());
+                plane_state
+                    .framebuffer()
+                    .is_some_and(|current| Arc::ptr_eq(current, &framebuffer))
+                    .then_some(plane_state.source_rect())
+            })
+            .collect::<Vec<_>>();
+
+        kms_ops.refresh_dirty_fb(&framebuffer, &source_rects)?;
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_get_plane_resources(
+        &self,
+        cmd: ioctl_defs::ModeGetPlaneResources,
+    ) -> Result<i32> {
+        cmd.with_data_ptr(|args_ptr| {
+            let mut args: DrmModeGetPlaneRes = args_ptr.read()?;
+
+            let kms_ops = self.device().as_kms_ops().unwrap();
+            let static_objects = kms_ops.kms().object_store().static_objects();
+
+            let plane_ids = {
+                let universal_planes = self.has_client_caps(DrmClientCaps::UNIVERSAL_PLANES);
+                let mut planes = static_objects
+                    .planes()
+                    .filter(|plane| universal_planes || plane.type_() == DrmPlaneType::Overlay)
+                    .collect::<Vec<_>>();
+                planes.sort_unstable_by_key(|plane| plane.index());
+
+                planes
+                    .into_iter()
+                    .map(|plane| plane.id())
+                    .collect::<Vec<_>>()
+            };
+
+            copy_array_to_user(
+                args_ptr.vm(),
+                args.plane_id_ptr,
+                args.count_planes,
+                &plane_ids,
+            )?;
+
+            args.count_planes = plane_ids.len() as u32;
+
+            args_ptr.write(&args)?;
+            Ok(())
+        })?;
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_get_plane(&self, cmd: ioctl_defs::ModeGetPlane) -> Result<i32> {
+        cmd.with_data_ptr(|args_ptr| {
+            let mut args: DrmModeGetPlane = args_ptr.read()?;
+
+            let kms_ops = self.device().as_kms_ops().unwrap();
+            let kms = kms_ops.kms();
+            let static_objects = kms.object_store().static_objects();
+
+            let pixel_format = {
+                let plane = static_objects
+                    .lookup_plane_by_id(args.plane_id)
+                    .ok_or(Errno::ENOENT)?;
+                args.possible_crtcs = plane.possible_crtcs().as_raw_slice()[0];
+                // `drm_mode_get_plane::gamma_size` is unused by Linux and must remain zero.
+                args.gamma_size = 0;
+
+                let modeset_state = kms.modeset_state().lock();
+                let plane_state = modeset_state.plane_state(plane.index());
+                args.crtc_id = plane_state.crtc().upgrade().map_or(0, |crtc| crtc.id());
+                args.fb_id = plane_state
+                    .framebuffer()
+                    .map_or(0, |framebuffer| framebuffer.id());
+                drop(modeset_state);
+
+                plane
+                    .pixel_formats()
+                    .iter()
+                    .copied()
+                    .map(|format| format as u32)
+                    .collect::<Vec<_>>()
+            };
+
+            copy_array_to_user(
+                args_ptr.vm(),
+                args.format_type_ptr,
+                args.count_format_types,
+                &pixel_format,
+            )?;
+
+            args.count_format_types = pixel_format.len() as u32;
+
+            args_ptr.write(&args)?;
+            Ok(())
+        })?;
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_object_get_props(
+        &self,
+        cmd: ioctl_defs::ModeObjectGetProps,
+    ) -> Result<i32> {
+        let mut args: DrmModeObjectGetProps = cmd.read()?;
+
+        cmd.with_data_ptr(|args_ptr| {
+            let kms_ops = self.device().as_kms_ops().unwrap();
+            let static_objects = kms_ops.kms().object_store().static_objects();
+
+            let object_type =
+                DrmKmsObjectType::try_from(args.obj_type).map_err(|_| Errno::ENOENT)?;
+
+            let properties = match object_type {
+                DrmKmsObjectType::Plane => static_objects
+                    .lookup_plane_by_id(args.obj_id)
+                    .map(|plane| plane.properties()),
+                DrmKmsObjectType::Crtc => static_objects
+                    .lookup_crtc_by_id(args.obj_id)
+                    .map(|crtc| crtc.properties()),
+                DrmKmsObjectType::Connector => static_objects
+                    .lookup_connector_by_id(args.obj_id)
+                    .map(|connector| connector.properties()),
+                DrmKmsObjectType::Encoder => {
+                    if static_objects.lookup_encoder_by_id(args.obj_id).is_some() {
+                        return Err(errno!(EINVAL, "the DRM encoder has no property table"));
+                    }
+                    None
+                }
+                DrmKmsObjectType::Any => {
+                    static_objects.lookup_any_object_properties(args.obj_id)?
+                }
+                _ => None,
+            }
+            .ok_or_else(|| errno!(ENOENT, "the DRM object type does not match the object ID",))?;
+
+            let (prop_ids, prop_values) = self.visible_property_values(properties);
+
+            copy_array_to_user(args_ptr.vm(), args.props_ptr, args.count_props, &prop_ids)?;
+            copy_array_to_user(
+                args_ptr.vm(),
+                args.prop_values_ptr,
+                args.count_props,
+                &prop_values,
+            )?;
+
+            args.count_props = prop_ids.len() as u32;
+            args_ptr.write(&args)?;
+            Ok(())
+        })?;
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_create_prop_blob(
+        &self,
+        cmd: ioctl_defs::ModeCreatePropBlob,
+    ) -> Result<i32> {
+        let mut args: DrmModeCreateBlob = cmd.read()?;
+
+        if args.length == 0 || args.length > i32::MAX.cast_unsigned() {
+            return Err(errno!(EINVAL, "the DRM blob length is invalid"));
+        }
+
+        cmd.with_data_ptr(|args_ptr| {
+            let mut data = vec![0u8; args.length as usize];
+            args_ptr.vm().read_bytes(args.data as usize, &mut data)?;
+
+            let kms_ops = self.device().as_kms_ops().unwrap();
+            let object_store = kms_ops.kms().object_store();
+
+            let blob_id = object_store.alloc_object_id()?;
+            let dynamic_objects = object_store.dynamic_objects();
+            let prop_blob = DrmPropertyBlob::new_dynamic(blob_id, data.into(), dynamic_objects);
+
+            args.blob_id = prop_blob.id();
+            args_ptr.write(&args)?;
+
+            let prop_blob = Arc::new(prop_blob);
+            dynamic_objects.lock().add_property_blob(&prop_blob);
+            self.add_property_blob(prop_blob);
+
+            Ok(())
+        })?;
+
+        Ok(0)
+    }
+
+    pub(super) fn drm_mode_destroy_prop_blob(
+        &self,
+        cmd: ioctl_defs::ModeDestroyPropBlob,
+    ) -> Result<i32> {
+        let args: DrmModeDestroyBlob = cmd.read()?;
+        let kms_ops = self.device().as_kms_ops().unwrap();
+        let blob = kms_ops
+            .kms()
+            .object_store()
+            .lookup_property_blob(args.blob_id)
+            .ok_or_else(|| errno!(ENOENT, "the DRM property blob does not exist"))?;
+
+        self.remove_property_blob(&blob)?;
+        Ok(0)
+    }
+
+    fn visible_property_values(
+        &self,
+        properties: &DrmPropertyAttachments,
+    ) -> (Vec<KmsObjectId>, Vec<u64>) {
+        let mut prop_ids = Vec::new();
+        let mut prop_values = Vec::new();
+
+        for attachment in properties.attachments() {
+            let property = attachment.property();
+            let id = property.id();
+            let value = attachment.value();
+
+            if property.flags().contains(DrmPropertyFlags::ATOMIC)
+                && !self.has_client_caps(DrmClientCaps::ATOMIC)
+            {
+                continue;
+            }
+
+            prop_ids.push(id);
+            prop_values.push(value);
+        }
+
+        (prop_ids, prop_values)
+    }
+}
+
+fn parse_boolean_capability(value: u64) -> Result<bool> {
+    match value {
+        0 => Ok(false),
+        1 => Ok(true),
+        _ => Err(errno!(
+            EINVAL,
+            "a boolean DRM client capability must be zero or one"
+        )),
+    }
+}
+
+fn copy_array_to_user<T: Pod>(
+    userspace: &impl VmIo,
+    user_ptr: u64,
+    user_capacity: u32,
+    values: &[T],
+) -> Result<()> {
+    let copy_count = core::cmp::min(user_capacity as usize, values.len());
+    if copy_count == 0 {
+        return Ok(());
+    }
+    if user_ptr == 0 {
+        return Err(errno!(EFAULT, "the DRM userspace array pointer is null"));
+    }
+
+    userspace.write_slice(user_ptr as usize, &values[..copy_count])?;
+    Ok(())
+}
+
+fn copy_array_from_user<T: Pod>(
+    userspace: &impl VmIo,
+    user_ptr: u64,
+    count: u32,
+) -> Result<Vec<T>> {
+    let count = count as usize;
+    if count == 0 {
+        return Ok(Vec::new());
+    }
+    if user_ptr == 0 {
+        return Err(errno!(EFAULT, "the DRM userspace array pointer is null"));
+    }
+
+    let mut values = vec![T::new_zeroed(); count];
+    userspace.read_slice(user_ptr as usize, values.as_mut_slice())?;
+
+    Ok(values)
+}
+
+/// `struct drm_mode_atomic` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L1228-L1255>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeAtomic {
+    flags: u32,
+    count_objs: u32,
+    objs_ptr: u64,
+    count_props_ptr: u64,
+    props_ptr: u64,
+    prop_values_ptr: u64,
+    reserved: u64,
+    user_data: u64,
+}
+
+/// `struct drm_set_client_cap` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm.h#L879>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmSetClientCap {
+    capability: u64,
+    value: u64,
+}
+
+/// `struct drm_mode_card_res` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L262-L275>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeGetResources {
+    fb_id_ptr: u64,
+    crtc_id_ptr: u64,
+    connector_id_ptr: u64,
+    encoder_id_ptr: u64,
+
+    count_fbs: u32,
+    count_crtcs: u32,
+    count_connectors: u32,
+    count_encoders: u32,
+
+    min_width: u32,
+    max_width: u32,
+    min_height: u32,
+    max_height: u32,
+}
+
+/// `struct drm_mode_crtc` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L277-L290>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeCrtc {
+    set_connectors_ptr: u64,
+    count_connectors: u32,
+
+    crtc_id: KmsObjectId,
+    fb_id: KmsObjectId,
+
+    x: u32,
+    y: u32,
+
+    gamma_size: u32,
+    mode_valid: u32,
+    mode: DrmModeInfo,
+}
+
+/// `struct drm_mode_get_encoder` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L375-L383>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeGetEncoder {
+    encoder_id: KmsObjectId,
+    encoder_type: u32,
+    crtc_id: KmsObjectId,
+    possible_crtcs: u32,
+    possible_clones: u32,
+}
+
+/// `struct drm_mode_get_connector` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L425-L516>.
+#[padding_struct]
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeGetConnector {
+    encoders_ptr: u64,
+    modes_ptr: u64,
+    props_ptr: u64,
+    prop_values_ptr: u64,
+
+    count_modes: u32,
+    count_props: u32,
+    count_encoders: u32,
+
+    encoder_id: KmsObjectId,
+    connector_id: KmsObjectId,
+    connector_type: u32,
+    connector_type_id: u32,
+    connection: u32,
+    mm_width: u32,
+    mm_height: u32,
+    subpixel: u32,
+}
+
+/// `struct drm_mode_get_property` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L559-L616>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeGetProperty {
+    values_ptr: u64,
+    enum_blob_ptr: u64,
+
+    prop_id: KmsObjectId,
+    flags: u32,
+    name: FixedCStr<DRM_PROP_NAME_LEN>,
+
+    count_values: u32,
+    count_enum_blobs: u32,
+}
+
+/// `struct drm_mode_get_blob` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L649-L653>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeGetBlob {
+    blob_id: KmsObjectId,
+    length: u32,
+    data: u64,
+}
+
+/// `struct drm_mode_fb_cmd` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L655-L664>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeFbCmd {
+    fb_id: KmsObjectId,
+    width: u32,
+    height: u32,
+    pitch: u32,
+    bpp: u32,
+    depth: u32,
+    handle: u32,
+}
+
+/// `struct drm_mode_fb_cmd2` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L666-L740>.
+#[padding_struct]
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeFbCmd2 {
+    fb_id: KmsObjectId,
+    width: u32,
+    height: u32,
+    pixel_format: u32,
+    flags: u32,
+    handles: [u32; 4],
+    pitches: [u32; 4],
+    offsets: [u32; 4],
+    modifier: [u64; 4],
+}
+
+/// `struct drm_clip_rect` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm.h>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+struct DrmClipRect {
+    x1: u16,
+    y1: u16,
+    x2: u16,
+    y2: u16,
+}
+
+bitflags::bitflags! {
+    /// Framebuffer damage annotation flags in `drm_mode_fb_dirty_cmd::flags`.
+    ///
+    /// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L738-L740>.
+    #[derive(Clone, Copy, Debug)]
+    struct DrmModeFbDirtyFlags: u32 {
+        /// Indicates that pixels were copied between paired source and destination rectangles.
+        /// Each pair must have matching dimensions, and `num_clips` must be even.
+        const ANNOTATE_COPY = 0x01;
+        /// Indicates that each clip rectangle was completely filled with the specified `color`.
+        const ANNOTATE_FILL = 0x02;
+    }
+}
+
+/// `struct drm_mode_fb_dirty_cmd` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L744-L777>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeFbDirtyCmd {
+    fb_id: KmsObjectId,
+    flags: u32,
+    color: u32,
+    num_clips: u32,
+    clips_ptr: u64,
+}
+
+/// `struct drm_mode_get_plane_res` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L360-L363>.
+#[padding_struct]
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeGetPlaneRes {
+    plane_id_ptr: u64,
+    count_planes: u32,
+}
+
+/// `struct drm_mode_get_plane` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L315-L358>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeGetPlane {
+    plane_id: KmsObjectId,
+    crtc_id: KmsObjectId,
+    fb_id: KmsObjectId,
+    possible_crtcs: u32,
+    gamma_size: u32,
+    count_format_types: u32,
+    format_type_ptr: u64,
+}
+
+/// `struct drm_mode_obj_get_properties` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L634-L640>.
+#[padding_struct]
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeObjectGetProps {
+    props_ptr: u64,
+    prop_values_ptr: u64,
+    count_props: u32,
+    obj_id: KmsObjectId,
+    obj_type: u32,
+}
+
+/// `struct drm_mode_create_blob` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L1213-L1226>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeCreateBlob {
+    data: u64,
+    length: u32,
+    blob_id: KmsObjectId,
+}
+
+/// `struct drm_mode_destroy_blob` in Linux.
+///
+/// Reference: <https://elixir.bootlin.com/linux/v6.17/source/include/uapi/drm/drm_mode.h#L1228-L1242>.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Pod)]
+pub(super) struct DrmModeDestroyBlob {
+    blob_id: KmsObjectId,
+}

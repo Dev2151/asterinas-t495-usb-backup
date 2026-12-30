@@ -1,0 +1,27 @@
+[package]
+name = "asterinas"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+aster-core.workspace = true
+ostd.workspace = true
+
+# High-level component crates.
+#
+# Keep this list in sync with the `extern crate` declarations in `src/lib.rs`.
+aster-drm.workspace = true
+aster-simpledrm.workspace = true
+aster-uart.workspace = true
+
+[target.x86_64-unknown-none.dependencies]
+aster-i8042.workspace = true
+
+[features]
+default = []
+qemu-test = ["aster-core/qemu-test"]
+coverage = ["aster-core/coverage"]
+pvh_boot = ["aster-core/pvh_boot"]
+
+[lints]
+workspace = true

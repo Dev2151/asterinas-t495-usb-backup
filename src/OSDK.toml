@@ -1,0 +1,47 @@
+# The OSDK manifest at the Asterinas root virtual workspace
+# provides default OSDK settings for all packages.
+
+# The common options for build, run and test
+[boot]
+method = "grub-rescue-iso"
+
+[grub]
+boot_protocol = "multiboot2"
+
+[qemu]
+args = "$(./tools/qemu_args.sh normal)"
+log_file = "qemu-serial.log"
+
+# Special options for running
+[run.boot]
+kcmd_args = [
+    "SHELL=/bin/sh",
+    "LOGNAME=root",
+    "HOME=/",
+    "USER=root",
+    "PATH=/bin:/benchmark",
+]
+init_args = ["sh", "-l"]
+
+# Special options for testing
+[test.boot]
+kcmd_args = ["earlycon"]
+
+[test.qemu]
+args = "$(./tools/qemu_args.sh test)"
+
+# Other Schemes
+
+[scheme."microvm"]
+boot.method = "vmm-direct"
+build.strip_elf = true
+qemu.args = "$(./tools/qemu_args.sh microvm)"
+
+[scheme."iommu"]
+supported_archs = ["x86_64"]
+qemu.args = "$(./tools/qemu_args.sh iommu)"
+
+
+
+
+

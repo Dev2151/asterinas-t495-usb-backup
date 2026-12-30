@@ -1,0 +1,1156 @@
+[Info] [normal] Forwarded QEMU guest port: 31195->22; 32271->8080 7175->6379 3213->5201 25059->31234 8898->31236 25399->11211
+[Info] [test] Forwarded QEMU guest port: 5039->22; 31507->8080 30796->6379 14469->5201 29874->31234 22038->31236 6220->11211
+warning: unused macro definition: `for_aligned_chunks`
+  --> /root/asterinas/ostd/src/io/io_mem/util.rs:34:14
+   |
+34 | macro_rules! for_aligned_chunks {
+   |              ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_macros)]` (part of `#[warn(unused)]`) on by default
+help: consider annotating the enclosing module with `#[macro_use]`
+  --> /root/asterinas/ostd/src/io/io_mem/mod.rs:6:1
+   |
+ 6 + #[macro_use]
+ 7 | pub(crate) mod util;
+   |
+
+warning: unused import: `for_aligned_chunks`
+  --> /root/asterinas/ostd/src/io/io_mem/util.rs:64:16
+   |
+64 | pub(crate) use for_aligned_chunks;
+   |                ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused label
+   --> /root/asterinas/ostd/src/mm/dma/util.rs:114:22
+    |
+114 |     let priv_flags = 'priv_flags: {
+    |                      ^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_labels)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `num_cpus`
+   --> /root/asterinas/ostd/src/arch/x86/boot/smp.rs:117:84
+    |
+117 | pub(crate) unsafe fn bringup_all_aps(info_ptr: *const PerApRawInfo, pt_ptr: Paddr, num_cpus: u32) {
+    |                                                                                    ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_num_cpus`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `RangeCounter` is never constructed
+  --> /root/asterinas/ostd/src/util/range_counter.rs:13:19
+   |
+13 | pub(crate) struct RangeCounter {
+   |                   ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `add`, and `remove` are never used
+  --> /root/asterinas/ostd/src/util/range_counter.rs:21:25
+   |
+17 | impl RangeCounter {
+   | ----------------- associated items in this implementation
+...
+21 |     pub(crate) const fn new() -> Self {
+   |                         ^^^
+...
+40 |     pub(crate) fn add(&mut self, range: &Range<usize>) -> impl Iterator<Item = Range<usize>> {
+   |                   ^^^
+...
+71 |     pub(crate) fn remove(&mut self, range: &Range<usize>) -> impl Iterator<Item = Range<usize>> {
+   |                   ^^^^^^
+
+warning: function `for_each_chunk_with_max` is never used
+  --> /root/asterinas/ostd/src/io/io_mem/util.rs:67:15
+   |
+67 | pub(crate) fn for_each_chunk_with_max(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `copy_from_mmio_val` is never used
+   --> /root/asterinas/ostd/src/io/io_mem/util.rs:108:22
+    |
+108 | pub(crate) unsafe fn copy_from_mmio_val<T: PodOnce>(
+    |                      ^^^^^^^^^^^^^^^^^^
+
+warning: function `copy_to_mmio_val` is never used
+   --> /root/asterinas/ostd/src/io/io_mem/util.rs:137:22
+    |
+137 | pub(crate) unsafe fn copy_to_mmio_val<T: PodOnce>(
+    |                      ^^^^^^^^^^^^^^^^
+
+warning: function `memset_mmio_val` is never used
+   --> /root/asterinas/ostd/src/io/io_mem/util.rs:164:22
+    |
+164 | pub(crate) unsafe fn memset_mmio_val<T: PodOnce>(dst_io_ptr: &mut *mut u8, value: u8) -> usize {
+    |                      ^^^^^^^^^^^^^^^
+
+warning: `ostd` (lib) generated 10 warnings (run `cargo fix --lib -p ostd` to apply 3 suggestions)
+warning: unused import: `aster_softirq::BottomHalfDisabled`
+ --> /root/asterinas/kernel/core/src/net/iface/init.rs:9:5
+  |
+9 | use aster_softirq::BottomHalfDisabled;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:84:15
+   |
+84 |     if size < core::mem::size_of::<OpenHow>() {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: requested on the command line with `-W unused-qualifications`
+help: remove the unnecessary path segments
+   |
+84 -     if size < core::mem::size_of::<OpenHow>() {
+84 +     if size < size_of::<OpenHow>() {
+   |
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:93:15
+   |
+93 |     if size > core::mem::size_of::<OpenHow>() {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+93 -     if size > core::mem::size_of::<OpenHow>() {
+93 +     if size > size_of::<OpenHow>() {
+   |
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:95:33
+   |
+95 |         let extra_len = (size - core::mem::size_of::<OpenHow>()).min(extra.len());
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+95 -         let extra_len = (size - core::mem::size_of::<OpenHow>()).min(extra.len());
+95 +         let extra_len = (size - size_of::<OpenHow>()).min(extra.len());
+   |
+
+warning: unnecessary qualification
+  --> /root/asterinas/kernel/core/src/syscall/open.rs:96:37
+   |
+96 |         let extra_addr = how_addr + core::mem::size_of::<OpenHow>();
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove the unnecessary path segments
+   |
+96 -         let extra_addr = how_addr + core::mem::size_of::<OpenHow>();
+96 +         let extra_addr = how_addr + size_of::<OpenHow>();
+   |
+
+warning: function `register_subsystem` is never used
+  --> /root/asterinas/kernel/core/src/fs/fs_impls/configfs/mod.rs:30:15
+   |
+30 | pub(crate) fn register_subsystem(subsystem: Arc<dyn SysBranchNode>) -> Result<()> {
+   |               ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `aster-core` (lib) generated 6 warnings (run `cargo fix --lib -p aster-core` to apply 5 suggestions)
+warning: unused import: `ostd_pod::Pod`
+ --> /root/asterinas/kernel/comps/drm/src/amdgpu/ioctl.rs:8:5
+  |
+8 | use ostd_pod::Pod;
+  |     ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `what`
+   --> /root/asterinas/kernel/comps/drm/src/ioctl/kms.rs:739:43
+    |
+739 |             let signed_u32 = |value: u64, what: &str| -> Result<u32> {
+    |                                           ^^^^ help: if this is intentional, prefix it with an underscore: `_what`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `mmPCIE_INDEX` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:20:11
+   |
+20 | pub const mmPCIE_INDEX: usize = 0x0000_0000;
+   |           ^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_PCIE_INDEX`
+   |
+   = note: `#[warn(non_upper_case_globals)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: constant `mmPCIE_DATA` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:21:11
+   |
+21 | pub const mmPCIE_DATA: usize = 0x0000_0004;
+   |           ^^^^^^^^^^^ help: convert the identifier to upper case: `MM_PCIE_DATA`
+
+warning: constant `mmRCC_CNTL` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:22:11
+   |
+22 | pub const mmRCC_CNTL: usize = 0x0000_00B0;
+   |           ^^^^^^^^^^ help: convert the identifier to upper case: `MM_RCC_CNTL`
+
+warning: constant `mmGRBM_STATUS` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:23:11
+   |
+23 | pub const mmGRBM_STATUS: usize = 0x0000_2000;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_GRBM_STATUS`
+
+warning: constant `mmGRBM_GFX_INDEX` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:24:11
+   |
+24 | pub const mmGRBM_GFX_INDEX: usize = 0x0000_2004;
+   |           ^^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_GRBM_GFX_INDEX`
+
+warning: constant `mmCP_RB0_CNTL` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:25:11
+   |
+25 | pub const mmCP_RB0_CNTL: usize = 0x0000_3000;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB0_CNTL`
+
+warning: constant `mmCP_RB0_WPTR` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:26:11
+   |
+26 | pub const mmCP_RB0_WPTR: usize = 0x0000_3008;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB0_WPTR`
+
+warning: constant `mmCP_RB0_RPTR` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:27:11
+   |
+27 | pub const mmCP_RB0_RPTR: usize = 0x0000_3010;
+   |           ^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB0_RPTR`
+
+warning: constant `mmCP_RB_BASE` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:28:11
+   |
+28 | pub const mmCP_RB_BASE: usize = 0x0000_3060;
+   |           ^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB_BASE`
+
+warning: constant `mmCP_RB_BASE_HI` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:29:11
+   |
+29 | pub const mmCP_RB_BASE_HI: usize = 0x0000_3064;
+   |           ^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_CP_RB_BASE_HI`
+
+warning: constant `mmSDMA0_RB_CNTL` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:30:11
+   |
+30 | pub const mmSDMA0_RB_CNTL: usize = 0x0000_3800;
+   |           ^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_RB_CNTL`
+
+warning: constant `mmSDMA0_IB_OFFSET` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:31:11
+   |
+31 | pub const mmSDMA0_IB_OFFSET: usize = 0x0000_3808;
+   |           ^^^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_IB_OFFSET`
+
+warning: constant `mmSDMA0_IB_BASE` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:32:11
+   |
+32 | pub const mmSDMA0_IB_BASE: usize = 0x0000_380C;
+   |           ^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_IB_BASE`
+
+warning: constant `mmSDMA0_IB_BASE_HI` should have an upper case name
+  --> /root/asterinas/kernel/comps/drm/src/amdgpu/regs.rs:33:11
+   |
+33 | pub const mmSDMA0_IB_BASE_HI: usize = 0x0000_3810;
+   |           ^^^^^^^^^^^^^^^^^^ help: convert the identifier to upper case: `MM_SDMA0_IB_BASE_HI`
+
+warning: `aster-drm` (lib) generated 16 warnings (run `cargo fix --lib -p aster-drm` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.35s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-16-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+grub-mkrescue: warning: cannot open directory `/usr/local/grub/share/locale': No such file or directory.
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Drive current: -outdev 'stdio:/root/asterinas/target/osdk/asterinas-osdk-bin.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data, 28.3g free
+Added to ISO image: directory '/'='/tmp/grub.5DB6dG'
+xorriso : UPDATE :     298 files added in 1 seconds
+Added to ISO image: directory '/'='/root/asterinas/target/osdk/iso_root'
+xorriso : UPDATE :     303 files added in 1 seconds
+xorriso : UPDATE :  28.43% done
+ISO image produced: 84068 sectors
+Written to medium : 84068 sectors at LBA 0
+Writing to 'stdio:/root/asterinas/target/osdk/asterinas-osdk-bin.iso' completed successfully.
+
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.vmx [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=01h].ECX.pcid [bit 17]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.hle [bit 4]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.erms [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.invpcid [bit 10]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rtm [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512f [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512dq [bit 17]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.clwb [bit 24]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512cd [bit 28]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512bw [bit 30]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.avx512vl [bit 31]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512vbmi [bit 1]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.umip [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.pku [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512vbmi2 [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.gfni [bit 8]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.vaes [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.vpclmulqdq [bit 10]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512vnni [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512bitalg [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.avx512-vpopcntdq [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].ECX.la57 [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EDX.spec-ctrl [bit 26]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EDX.ssbd [bit 31]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=80000008h].EBX.wbnoinvd [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-vintr-pending [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-tsc-offset [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-hlt-exit [bit 7]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-invlpg-exit [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-mwait-exit [bit 10]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-rdpmc-exit [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-rdtsc-exit [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr3-load-noexit [bit 15]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr3-store-noexit [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr8-load-exit [bit 19]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-cr8-store-exit [bit 20]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-flexpriority [bit 21]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-vnmi-pending [bit 22]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-movdr-exit [bit 23]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-io-exit [bit 24]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-io-bitmap [bit 25]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-mtf [bit 27]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-msr-bitmap [bit 28]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-monitor-exit [bit 29]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-pause-exit [bit 30]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Eh).vmx-secondary-ctls [bit 31]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-xapic [bit 0]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-ept [bit 1]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-desc-exit [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-rdtscp-exit [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-x2apic [bit 4]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-vpid [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-wbinvd-exit [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-unrestricted-guest [bit 7]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-register [bit 8]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-apicv-vid [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-rdrand-exit [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-invpcid-exit [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-vmfunc [bit 13]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Bh).vmx-shadow-vmcs [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-intr-exit [bit 0]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-nmi-exit [bit 3]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-vnmi [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-preemption-timer [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Dh).vmx-posted-intr [bit 7]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-nosave-debugctl [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-load-perf-global-ctrl [bit 12]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-ack-intr [bit 15]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-save-pat [bit 18]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-load-pat [bit 19]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-save-efer [bit 20]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-load-efer [bit 21]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Fh).vmx-exit-save-preemption-timer [bit 22]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-noload-debugctl [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-ia32e-mode [bit 9]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-load-perf-global-ctrl [bit 13]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-load-pat [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(490h).vmx-entry-load-efer [bit 15]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(485h).vmx-store-lma [bit 5]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(485h).vmx-activity-hlt [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(485h).vmx-vmwrite-vmexit-fields [bit 29]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-ept-execonly [bit 0]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-page-walk-4 [bit 6]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch) [bit 14]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-ept-2mb [bit 16]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-ept-1gb [bit 17]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept [bit 20]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-eptad [bit 21]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-single-context [bit 25]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-all-context [bit 26]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invvpid [bit 32]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invvpid-single-addr [bit 40]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-single-context [bit 41]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invvpid-all-context [bit 42]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(48Ch).vmx-invept-single-context-noglobals [bit 43]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(480h).vmx-ins-outs [bit 54]
+qemu-system-x86_64: warning: host doesn't support requested feature: MSR(480h).vmx-true-ctls [bit 55]
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[8;042;160t0[2J[01;01H[2J[01;01H[8;056;240t0[2J[01;01HBdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+WARNING: no console will be available to OS
+error: no suitable video mode found.
+INFO: Initializing frame metadata for physical memory 0..280000000
+INFO: Adding free frames to the allocator: 0..3000
+INFO: Adding free frames to the allocator: 4000..8000
+INFO: Adding free frames to the allocator: 9000..a0000
+INFO: Adding free frames to the allocator: 100000..800000
+INFO: Adding free frames to the allocator: 808000..80b000
+INFO: Adding free frames to the allocator: 80c000..811000
+INFO: Adding free frames to the allocator: 900000..8000000
+INFO: Adding free frames to the allocator: 913f000..a210000
+INFO: Adding free frames to the allocator: 15cae000..7f8ed000
+INFO: Adding free frames to the allocator: 7fbff000..7fec0000
+INFO: Adding free frames to the allocator: 7fec6000..7fef4000
+INFO: Adding free frames to the allocator: 100000000..280000000
+INFO: Initializing the kernel page table
+INFO: Creating new I/O memory allocator builder, ranges: [
+    0x80000000..0x100000000,
+    0x280000000..0x10000000000000,
+]
+INFO: x2APIC found!
+INFO: irq: Initializing PIC as disabled
+INFO: irq: IOAPIC found at 0xfec00000, ID 0, version 32, interrupt base 0, interrupt count 23
+INFO: irq: IOAPIC override: ISA interrupt 0 for GSI 2
+INFO: irq: IOAPIC override: ISA interrupt 5 for GSI 5
+INFO: irq: IOAPIC override: ISA interrupt 9 for GSI 9
+INFO: irq: IOAPIC override: ISA interrupt 10 for GSI 10
+INFO: irq: IOAPIC override: ISA interrupt 11 for GSI 11
+INFO: TSC frequency: 2295682000 Hz
+INFO: timer: Enable APIC TSC deadline mode
+INFO: x2APIC ID: 0, Version: 14, Max LVT: 5
+WARN: IOMMU initialization error: NoIommu
+INFO: acpi: Collected information AcpiInfo { century_register: Some(50), boot_flags: Some(IaPcBootArchFlags(2)), reset_port_and_val: Some((3321, 15)), pci_ecam_region: Some(PciEcamRegion { base_address: 3758096384, bus_start: 0, bus_end: 255 }) }
+INFO: QEMU hypervisor detected, assuming that the isa-debug-exit device exists
+OSTD initialized. Preparing components.
+WARN: framebuffer: Framebuffer not found
+[32m[     0.019][0m [34mINFO  [0m: [39m[0m[39mComponent initialize complete[0m
+[32m[     0.020][0m [34mINFO  [0m: [39m[0m[39mComponent initializing: ComponentInfo { name: "aster-uart", path: "/root/asterinas/kernel/comps/uart", priority: 1 }[0m
+[32m[     0.021][0m [34mINFO  [0m: [39muart: [0m[39mRegistered NS16550A as a console[0m
+[32m[     0.022][0m [34mINFO  [0m: [39m[0m[39mComponent initialize complete[0m
+[32m[     0.023][0m [34mINFO  [0m: [39m[0m[39mComponent initializing: ComponentInfo { name: "aster-pci", path: "/root/asterinas/kernel/core/comps/pci", priority: 2 }[0m
+[32m[     0.025][0m [34mINFO  [0m: [39mpci: [0m[39minitializing the PCI bus with bus numbers `0..=255`[0m
+[32m[     0.059][0m [34mINFO  [0m: [39m[0m[39mComponent initialize complete[0m
+[32m[     0.060][0m [34mINFO  [0m: [39m[0m[39mComponent initializing: ComponentInfo { name: "aster-nvme", path: "/root/asterinas/kernel/core/comps/nvme", priority: 3 }[0m
+[32m[     0.067][0m [34mINFO  [0m: [39mnvme: [0m[39mMSI-X enabled with 65 vectors[0m
+[32m[     0.069][0m [34mINFO  [0m: [39mnvme: [0m[39mController identified - Serial: , Model: , Firmware: , max I/O=524288 bytes (MDTS=7)[0m
+[32m[     0.070][0m [34mINFO  [0m: [39mnvme: [0m[39mNamespace 1: NSZE=4194304, LBA size=512 bytes[0m
+[32m[     0.074][0m [34mINFO  [0m: [39m[0m[39mComponent initialize complete[0m
+[32m[     0.075][0m [34mINFO  [0m: [39m[0m[39mComponent initializing: ComponentInfo { name: "aster-drm", path: "/root/asterinas/kernel/comps/drm", priority: 5 }[0m
+[32m[     0.076][0m [34mINFO  [0m: [39m[0m[39mComponent initialize complete[0m
+[32m[     0.077][0m [34mINFO  [0m: [39m[0m[39mComponent initializing: ComponentInfo { name: "aster-i8042", path: "/root/asterinas/kernel/comps/i8042", priority: 5 }[0m
+[32m[     0.078][0m [34mINFO  [0m: [39mi8042: [0m[39mACPI says i8042 controller is present[0m
+[32m[     0.079][0m [34mINFO  [0m: [39mi8042: [0m[39mPS/2 keyboard device ID: 0xAB[0m
+[32m[     0.081][0m [34mINFO  [0m: [39minput: [0m[39mregistered device i8042_keyboard[0m
+[32m[     0.082][0m [34mINFO  [0m: [39mi8042: [0m[39mPS/2 mouse device ID: 0x00[0m
+[32m[     0.083][0m [34mINFO  [0m: [39mi8042: [0m[39mPS/2 mouse upgraded device ID: 0x03[0m
+[32m[     0.084][0m [34mINFO  [0m: [39minput: [0m[39mregistered device i8042_mouse[0m
+[32m[     0.085][0m [34mINFO  [0m: [39m[0m[39mComponent initialize complete[0m
+[32m[     0.086][0m [34mINFO  [0m: [39m[0m[39mAll components initialization in Bootstrap stage completed[0m
+[32m[     0.087][0m [34mINFO  [0m: [39m[0m[39muse randomness generated by hardware[0m
+[32m[     0.088][0m [34mINFO  [0m: [39m[0m[39mFound an input device, name: i8042_keyboard[0m
+[32m[     0.089][0m [34mINFO  [0m: [39m[0m[39mFound an input device, name: i8042_mouse[0m
+[32m[     0.109][0m [34mINFO  [0m: [39m[0m[39m[kernel] LSM module enabled: capability[0m
+[32m[     0.110][0m [34mINFO  [0m: [39m[0m[39m[kernel] LSM module enabled: yama[0m
+[32m[     0.111][0m [34mINFO  [0m: [39m[0m[39mIdle thread for CPU #0 started[0m
+Spawn the first kernel thread
+[32m[     0.114][0m [34mINFO  [0m: [39m[0m[39mExists components that are not initialized[0m
+[32m[     0.115][0m [34mINFO  [0m: [39m[0m[39mComponents initializing in Kthread stage...[0m
+[32m[     0.116][0m [34mINFO  [0m: [39m[0m[39mAll components initialization in Kthread stage completed[0m
+[kernel] unpacking initramfs.cpio.gz to rootfs ...
+[kernel] initramfs is ready
+[32m[     3.107][0m [34mINFO  [0m: [39m[0m[39mspawn the nvme-block thread[0m
+[32m[     3.113][0m [34mINFO  [0m: [39minput: [0m[39msuccessfully connected handler class evdev to device i8042_keyboard[0m
+[32m[     3.114][0m [34mINFO  [0m: [39minput: [0m[39msuccessfully connected handler class evdev to device i8042_mouse[0m
+[32m[     3.115][0m [34mINFO  [0m: [39minput: [0m[39mregistered handler class evdev[0m
+[32m[     3.116][0m [34mINFO  [0m: [39m[0m[39mEvdev device support initialized[0m
+
+                                  [38;2;87;180;249m.[39m[38;2;89;185;249m.[39m[38;2;91;189;250m.[39m[38;2;93;193;250m.[39m[38;2;94;197;250m.[39m[38;2;96;201;250m.[39m
+                                [38;2;83;172;249m.[39m[38;2;85;176;249m-[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m=[39m[38;2;96;201;250m:[39m
+                               [38;2;82;168;249m.[39m[38;2;83;172;249m=[39m[38;2;85;176;249m+[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m=[39m[38;2;96;201;250m:[39m
+                              [38;2;80;163;249m:[39m[38;2;82;168;249m+[39m[38;2;83;172;249m+[39m[38;2;85;176;249m+[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m=[39m[38;2;96;201;250m:[39m
+                            [38;2;76;155;248m.[39m[38;2;78;159;248m-[39m[38;2;80;163;249m+[39m[38;2;82;168;249m+[39m[38;2;83;172;249m+[39m[38;2;85;176;249m+[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m=[39m[38;2;96;201;250m.[39m
+                           [38;2;74;151;248m.[39m[38;2;76;155;248m=[39m[38;2;78;159;248m*[39m[38;2;80;163;249m*[39m[38;2;82;168;249m+[39m[38;2;83;172;249m+[39m[38;2;85;176;249m=[39m[38;2;87;180;249m=[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m=[39m[38;2;96;201;250m.[39m
+                          [38;2;73;147;248m:[39m[38;2;74;151;248m*[39m[38;2;76;155;248m*[39m[38;2;78;159;248m*[39m[38;2;80;163;249m*[39m[38;2;82;168;249m+[39m[38;2;83;172;249m-[39m[38;2;85;176;249m.[39m[38;2;87;180;249m=[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m=[39m[38;2;96;201;250m.[39m
+                        [38;2;69;138;248m.[39m[38;2;71;142;248m=[39m[38;2;73;147;248m*[39m[38;2;74;151;248m*[39m[38;2;76;155;248m*[39m[38;2;78;159;248m*[39m[38;2;80;163;249m+[39m[38;2;82;168;249m:[39m [38;2;85;176;249m.[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m=[39m[38;2;96;201;250m.[39m
+                       [38;2;67;134;248m.[39m[38;2;69;138;248m+[39m[38;2;71;142;248m*[39m[38;2;73;147;248m*[39m[38;2;74;151;248m*[39m[38;2;76;155;248m*[39m[38;2;78;159;248m=[39m[38;2;80;163;249m.[39m  [38;2;85;176;249m.[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m-[39m
+                     [38;2;63;125;247m.[39m[38;2;65;130;247m-[39m[38;2;67;134;248m*[39m[38;2;69;138;248m*[39m[38;2;71;142;248m*[39m[38;2;73;147;248m*[39m[38;2;74;151;248m*[39m[38;2;76;155;248m=[39m[38;2;78;159;248m.[39m   [38;2;85;176;249m:[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m-[39m
+    [38;2;33;54;245m.[39m[38;2;34;58;245m:[39m[38;2;36;62;245m:[39m[38;2;38;66;245m-[39m[38;2;40;70;245m=[39m[38;2;42;75;245m=[39m[38;2;43;79;245m=[39m[38;2;45;83;246m=[39m[38;2;47;87;246m=[39m[38;2;49;92;246m=[39m[38;2;51;96;246m=[39m[38;2;53;100;246m=[39m[38;2;54;104;246m=[39m[38;2;56;108;247m=[39m[38;2;58;113;247m=[39m[38;2;60;117;247m=[39m[38;2;62;121;247m=[39m[38;2;63;125;247m+[39m[38;2;65;130;247m*[39m[38;2;67;134;248m*[39m[38;2;69;138;248m*[39m[38;2;71;142;248m*[39m[38;2;73;147;248m*[39m[38;2;74;151;248m+[39m[38;2;76;155;248m-[39m[38;2;78;159;248m-[39m[38;2;80;163;249m-[39m[38;2;82;168;249m-[39m[38;2;83;172;249m-[39m[38;2;85;176;249m=[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m=[39m[38;2;96;201;250m-[39m[38;2;98;206;250m:[39m[38;2;100;210;250m:[39m[38;2;102;214;251m:[39m[38;2;103;218;251m:[39m[38;2;105;223;251m:[39m[38;2;107;227;251m:[39m[38;2;109;231;251m:[39m[38;2;111;235;251m.[39m
+        [38;2;40;70;245m.[39m[38;2;42;75;245m.[39m[38;2;43;79;245m:[39m[38;2;45;83;246m-[39m[38;2;47;87;246m*[39m[38;2;49;92;246m#[39m[38;2;51;96;246m#[39m[38;2;53;100;246m#[39m[38;2;54;104;246m#[39m[38;2;56;108;247m#[39m[38;2;58;113;247m#[39m[38;2;60;117;247m#[39m[38;2;62;121;247m#[39m[38;2;63;125;247m#[39m[38;2;65;130;247m*[39m[38;2;67;134;248m*[39m[38;2;69;138;248m*[39m[38;2;71;142;248m*[39m[38;2;73;147;248m*[39m[38;2;74;151;248m*[39m[38;2;76;155;248m*[39m[38;2;78;159;248m*[39m[38;2;80;163;249m*[39m[38;2;82;168;249m+[39m[38;2;83;172;249m+[39m[38;2;85;176;249m+[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m=[39m[38;2;96;201;250m=[39m[38;2;98;206;250m=[39m[38;2;100;210;250m=[39m[38;2;102;214;251m=[39m[38;2;103;218;251m=[39m[38;2;105;223;251m=[39m[38;2;107;227;251m:[39m[38;2;109;231;251m.[39m
+              [38;2;51;96;246m.[39m[38;2;53;100;246m:[39m[38;2;54;104;246m+[39m[38;2;56;108;247m*[39m[38;2;58;113;247m#[39m[38;2;60;117;247m#[39m[38;2;62;121;247m#[39m[38;2;63;125;247m#[39m[38;2;65;130;247m#[39m[38;2;67;134;248m*[39m[38;2;69;138;248m*[39m[38;2;71;142;248m*[39m[38;2;73;147;248m*[39m[38;2;74;151;248m+[39m[38;2;76;155;248m+[39m[38;2;78;159;248m+[39m[38;2;80;163;249m+[39m[38;2;82;168;249m+[39m[38;2;83;172;249m+[39m[38;2;85;176;249m+[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m=[39m[38;2;96;201;250m=[39m[38;2;98;206;250m=[39m[38;2;100;210;250m=[39m[38;2;102;214;251m=[39m[38;2;103;218;251m-[39m[38;2;105;223;251m.[39m[38;2;107;227;251m.[39m
+                 [38;2;56;108;247m.[39m[38;2;58;113;247m.[39m[38;2;60;117;247m-[39m[38;2;62;121;247m+[39m[38;2;63;125;247m#[39m[38;2;65;130;247m*[39m[38;2;67;134;248m*[39m[38;2;69;138;248m*[39m[38;2;71;142;248m*[39m[38;2;73;147;248m*[39m[38;2;74;151;248m*[39m[38;2;76;155;248m=[39m[38;2;78;159;248m.[39m[38;2;80;163;249m.[39m  [38;2;85;176;249m-[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m.[39m
+                [38;2;54;104;246m-[39m[38;2;56;108;247m+[39m[38;2;58;113;247m=[39m[38;2;60;117;247m.[39m[38;2;62;121;247m.[39m[38;2;63;125;247m.[39m[38;2;65;130;247m:[39m[38;2;67;134;248m*[39m[38;2;69;138;248m*[39m[38;2;71;142;248m*[39m[38;2;73;147;248m*[39m[38;2;74;151;248m*[39m[38;2;76;155;248m*[39m[38;2;78;159;248m*[39m[38;2;80;163;249m=[39m[38;2;82;168;249m.[39m[38;2;83;172;249m.[39m[38;2;85;176;249m=[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m.[39m
+              [38;2;51;96;246m.[39m[38;2;53;100;246m+[39m[38;2;54;104;246m*[39m[38;2;56;108;247m+[39m[38;2;58;113;247m+[39m[38;2;60;117;247m+[39m[38;2;62;121;247m=[39m[38;2;63;125;247m.[39m [38;2;67;134;248m.[39m[38;2;69;138;248m.[39m[38;2;71;142;248m=[39m[38;2;73;147;248m*[39m[38;2;74;151;248m*[39m[38;2;76;155;248m*[39m[38;2;78;159;248m*[39m[38;2;80;163;249m*[39m[38;2;82;168;249m+[39m[38;2;83;172;249m-[39m[38;2;85;176;249m=[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m+[39m[38;2;94;197;250m.[39m
+            [38;2;47;87;246m.[39m[38;2;49;92;246m:[39m[38;2;51;96;246m*[39m[38;2;53;100;246m*[39m[38;2;54;104;246m*[39m[38;2;56;108;247m+[39m[38;2;58;113;247m=[39m[38;2;60;117;247m.[39m[38;2;62;121;247m.[39m     [38;2;73;147;248m.[39m[38;2;74;151;248m-[39m[38;2;76;155;248m+[39m[38;2;78;159;248m*[39m[38;2;80;163;249m*[39m[38;2;82;168;249m+[39m[38;2;83;172;249m+[39m[38;2;85;176;249m+[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m=[39m[38;2;94;197;250m.[39m
+           [38;2;45;83;246m.[39m[38;2;47;87;246m-[39m[38;2;49;92;246m*[39m[38;2;51;96;246m*[39m[38;2;53;100;246m*[39m[38;2;54;104;246m+[39m[38;2;56;108;247m:[39m          [38;2;76;155;248m.[39m[38;2;78;159;248m-[39m[38;2;80;163;249m+[39m[38;2;82;168;249m+[39m[38;2;83;172;249m+[39m[38;2;85;176;249m+[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m=[39m
+          [38;2;43;79;245m.[39m[38;2;45;83;246m*[39m[38;2;47;87;246m#[39m[38;2;49;92;246m*[39m[38;2;51;96;246m=[39m[38;2;53;100;246m.[39m              [38;2;80;163;249m.[39m[38;2;82;168;249m=[39m[38;2;83;172;249m+[39m[38;2;85;176;249m+[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m=[39m
+        [38;2;40;70;245m.[39m[38;2;42;75;245m-[39m[38;2;43;79;245m*[39m[38;2;45;83;246m#[39m[38;2;47;87;246m+[39m[38;2;49;92;246m.[39m[38;2;51;96;246m.[39m                [38;2;82;168;249m.[39m[38;2;83;172;249m:[39m[38;2;85;176;249m=[39m[38;2;87;180;249m+[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m-[39m
+       [38;2;38;66;245m.[39m[38;2;40;70;245m=[39m[38;2;42;75;245m#[39m[38;2;43;79;245m=[39m[38;2;45;83;246m.[39m                     [38;2;85;176;249m.[39m[38;2;87;180;249m=[39m[38;2;89;185;249m+[39m[38;2;91;189;250m+[39m[38;2;93;193;250m-[39m
+      [38;2;36;62;245m:[39m[38;2;38;66;245m*[39m[38;2;40;70;245m=[39m[38;2;42;75;245m.[39m                         [38;2;89;185;249m.[39m[38;2;91;189;250m.[39m[38;2;93;193;250m.[39m
+    [38;2;33;54;245m.[39m[38;2;34;58;245m:[39m[38;2;36;62;245m-[39m[38;2;38;66;245m.[39m [38;2;42;75;245mP[39m[38;2;43;79;245mr[39m[38;2;45;83;246me[39m[38;2;47;87;246ms[39m[38;2;49;92;246me[39m[38;2;51;96;246mn[39m[38;2;53;100;246mt[39m[38;2;54;104;246me[39m[38;2;56;108;247md[39m [38;2;60;117;247mb[39m[38;2;62;121;247my[39m [38;2;65;130;247mt[39m[38;2;67;134;248mh[39m[38;2;69;138;248me[39m [38;2;73;147;248mA[39m[38;2;74;151;248ms[39m[38;2;76;155;248mt[39m[38;2;78;159;248me[39m[38;2;80;163;249mr[39m[38;2;82;168;249mi[39m[38;2;83;172;249mn[39m[38;2;85;176;249ma[39m[38;2;87;180;249ms[39m [38;2;91;189;250md[39m[38;2;93;193;250me[39m[38;2;94;197;250mv[39m[38;2;96;201;250me[39m[38;2;98;206;250ml[39m[38;2;100;210;250mo[39m[38;2;102;214;251mp[39m[38;2;103;218;251me[39m[38;2;105;223;251mr[39m[38;2;107;227;251ms[39m
+    [38;2;33;54;245m.[39m[38;2;34;58;245m.[39m [38;2;38;66;245mR[39m[38;2;40;70;245me[39m[38;2;42;75;245ml[39m[38;2;43;79;245me[39m[38;2;45;83;246ma[39m[38;2;47;87;246ms[39m[38;2;49;92;246me[39m[38;2;51;96;246md[39m [38;2;54;104;246mu[39m[38;2;56;108;247mn[39m[38;2;58;113;247md[39m[38;2;60;117;247me[39m[38;2;62;121;247mr[39m [38;2;65;130;247mM[39m[38;2;67;134;248mo[39m[38;2;69;138;248mz[39m[38;2;71;142;248mi[39m[38;2;73;147;248ml[39m[38;2;74;151;248ml[39m[38;2;76;155;248ma[39m [38;2;80;163;249mP[39m[38;2;82;168;249mu[39m[38;2;83;172;249mb[39m[38;2;85;176;249ml[39m[38;2;87;180;249mi[39m[38;2;89;185;249mc[39m [38;2;93;193;250mL[39m[38;2;94;197;250mi[39m[38;2;96;201;250mc[39m[38;2;98;206;250me[39m[38;2;100;210;250mn[39m[38;2;102;214;251ms[39m[38;2;103;218;251me[39m [38;2;107;227;251mv[39m[38;2;109;231;251m2[39m[38;2;111;235;251m.[39m[38;2;113;240;252m0[39m
+
+[kernel] running /init as the init process
+[32m[     3.126][0m [34mINFO  [0m: [39m[0m[39mExists components that are not initialized[0m
+[32m[     3.127][0m [34mINFO  [0m: [39m[0m[39mComponents initializing in Process stage...[0m
+[32m[     3.128][0m [34mINFO  [0m: [39m[0m[39mComponent initializing: ComponentInfo { name: "aster-simpledrm", path: "/root/asterinas/kernel/comps/simpledrm", priority: 6 }[0m
+[32m[     3.129][0m [93mWARN  [0m: [39msimpledrm: [0m[39mFailed to init: boot framebuffer is unavailable[0m
+[32m[     3.130][0m [34mINFO  [0m: [39m[0m[39mComponent initialize complete[0m
+[32m[     3.131][0m [34mINFO  [0m: [39m[0m[39mAll components initialization in Process stage completed[0m
+[32m[     3.143][0m [34mINFO  [0m: [39m[0m[39mVirtual terminal keyboard handler connected to device: i8042_keyboard[0m
+[32m[     3.144][0m [34mINFO  [0m: [39minput: [0m[39msuccessfully connected handler class vt_keyboard to device i8042_keyboard[0m
+[32m[     3.145][0m [34mINFO  [0m: [39minput: [0m[39mfailed to connect handler class vt_keyboard to device i8042_mouse: IncompatibleDevice[0m
+[32m[     3.146][0m [34mINFO  [0m: [39minput: [0m[39mregistered handler class vt_keyboard[0m
+[32m[     3.148][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=158][SYS_ARCH_PRCTL][0m
+[32m[     3.149][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=218][SYS_SET_TID_ADDRESS][0m
+[32m[     3.150][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=7][SYS_POLL][0m
+[32m[     3.151][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.152][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.153][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=131][SYS_SIGALTSTACK][0m
+[32m[     3.154][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=9][SYS_MMAP][0m
+[32m[     3.155][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=10][SYS_MPROTECT][0m
+[32m[     3.156][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=131][SYS_SIGALTSTACK][0m
+[32m[     3.157][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.158][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.159][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.160][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.161][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=12][SYS_BRK][0m
+[32m[     3.162][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=12][SYS_BRK][0m
+[32m[     3.163][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=9][SYS_MMAP][0m
+[32m[     3.164][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=9][SYS_MMAP][0m
+[32m[     3.165][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.166][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.167][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.168][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.169][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.170][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.171][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.172][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.173][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.174][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.175][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.176][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.177][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.178][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.179][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.180][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=165][SYS_MOUNT][0m
+[32m[     3.181][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=165][SYS_MOUNT][0m
+[32m[     3.182][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=165][SYS_MOUNT][0m
+[32m[     3.183][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=165][SYS_MOUNT][0m
+[32m[     3.184][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=165][SYS_MOUNT][0m
+[32m[     3.185][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.186][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.187][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=165][SYS_MOUNT][0m
+[32m[     3.188][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=165][SYS_MOUNT][0m
+[32m[     3.189][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=90][SYS_CHMOD][0m
+[32m[     3.190][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=90][SYS_CHMOD][0m
+[32m[     3.191][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.192][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.193][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.194][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.195][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.196][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.197][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.198][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.199][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.200][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.201][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.202][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.203][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.204][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.205][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.206][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.207][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.208][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.209][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.210][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.211][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.212][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.213][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.214][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.215][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.216][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.217][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.218][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.219][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.220][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.221][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.222][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.223][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.224][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.225][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.226][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.227][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.228][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.229][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.230][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.231][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.232][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.233][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.234][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.235][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.236][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.237][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.238][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.239][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.240][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.241][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.242][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.243][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.244][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.245][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.246][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.247][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.248][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.249][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.250][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.251][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.252][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.253][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.254][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.255][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.256][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.257][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.258][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.259][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.260][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.261][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.262][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.263][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.264][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.265][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.266][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.267][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.268][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.269][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.270][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.271][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.272][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.273][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.274][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.275][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.276][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.277][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.278][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.279][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.280][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.281][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.282][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.283][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.284][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.285][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.286][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.287][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.288][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.289][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.290][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.291][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.292][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.293][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.294][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=83][SYS_MKDIR][0m
+[32m[     3.295][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.296][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=6][SYS_LSTAT][0m
+[32m[     3.297][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=88][SYS_SYMLINK][0m
+[32m[     3.298][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=9][SYS_MMAP][0m
+[32m[     3.299][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=9][SYS_MMAP][0m
+[32m[     3.300][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=1][SYS_WRITE][0m
+rust-init: mounts and VFS layout ready
+[32m[     3.302][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=4][SYS_STAT][0m
+[32m[     3.303][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.304][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=293][SYS_PIPE2][0m
+[32m[     3.305][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=56][SYS_CLONE][0m
+[32m[     3.307][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=3][SYS_CLOSE][0m
+[32m[     3.308][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.309][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.310][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.311][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.312][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.313][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=72][SYS_FCNTL][0m
+[32m[     3.314][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.315][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=59][SYS_EXECVE][0m
+[32m[     3.322][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=3][SYS_CLOSE][0m
+[32m[     3.323][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=12][SYS_BRK][0m
+[32m[     3.324][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=0][SYS_READ][0m
+[32m[     3.325][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.326][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=3][SYS_CLOSE][0m
+[32m[     3.327][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=21][SYS_ACCESS][0m
+[32m[     3.328][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.329][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=257][SYS_OPENAT][0m
+[32m[     3.330][0m [34mINFO  [0m: [39m[0m[39m[pid=1][tid=1][id=61][SYS_WAIT4][0m
+[32m[     3.331][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=262][SYS_FSTATAT][0m
+[32m[     3.332][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=257][SYS_OPENAT][0m
+[32m[     3.333][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=262][SYS_FSTATAT][0m
+[32m[     3.334][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=257][SYS_OPENAT][0m
+[32m[     3.335][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=0][SYS_READ][0m
+[32m[     3.336][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=5][SYS_FSTAT][0m
+[32m[     3.337][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.338][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.339][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.340][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.341][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=3][SYS_CLOSE][0m
+[32m[     3.342][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=257][SYS_OPENAT][0m
+[32m[     3.343][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=0][SYS_READ][0m
+[32m[     3.344][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=5][SYS_FSTAT][0m
+[32m[     3.345][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.346][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.347][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.348][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.349][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.350][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=3][SYS_CLOSE][0m
+[32m[     3.351][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=257][SYS_OPENAT][0m
+[32m[     3.352][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=0][SYS_READ][0m
+[32m[     3.353][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=17][SYS_PREAD64][0m
+[32m[     3.354][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=5][SYS_FSTAT][0m
+[32m[     3.355][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=17][SYS_PREAD64][0m
+[32m[     3.356][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.357][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.358][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.359][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.360][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.361][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=3][SYS_CLOSE][0m
+[32m[     3.362][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=9][SYS_MMAP][0m
+[32m[     3.363][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=158][SYS_ARCH_PRCTL][0m
+[32m[     3.364][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=218][SYS_SET_TID_ADDRESS][0m
+[32m[     3.365][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.366][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 334[0m
+[32m[     3.368][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=10][SYS_MPROTECT][0m
+[32m[     3.369][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=10][SYS_MPROTECT][0m
+[32m[     3.370][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=10][SYS_MPROTECT][0m
+[32m[     3.371][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=10][SYS_MPROTECT][0m
+[32m[     3.372][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=10][SYS_MPROTECT][0m
+[32m[     3.373][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=302][SYS_PRLIMIT64][0m
+[32m[     3.374][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=318][SYS_GETRANDOM][0m
+[32m[     3.375][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=102][SYS_GETUID][0m
+[32m[     3.376][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=12][SYS_BRK][0m
+[32m[     3.377][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=12][SYS_BRK][0m
+[32m[     3.378][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=39][SYS_GETPID][0m
+[32m[     3.379][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.380][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=110][SYS_GETPPID][0m
+[32m[     3.381][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=63][SYS_UNAME][0m
+[32m[     3.382][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=79][SYS_GETCWD][0m
+[32m[     3.383][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=257][SYS_OPENAT][0m
+[32m[     3.384][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=72][SYS_FCNTL][0m
+[32m[     3.385][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=3][SYS_CLOSE][0m
+[32m[     3.386][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.387][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.388][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.389][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.390][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.391][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=0][SYS_READ][0m
+[32m[     3.392][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=1][SYS_WRITE][0m
+=== phase7 start ===
+[32m[     3.393][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=1][SYS_WRITE][0m
+--- /dev/dri ---
+[32m[     3.394][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=262][SYS_FSTATAT][0m
+[32m[     3.395][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.396][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=56][SYS_CLONE][0m
+[32m[     3.403][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.404][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.405][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.406][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.407][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=3][SYS_CLOSE][0m
+[32m[     3.408][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.409][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=59][SYS_EXECVE][0m
+[32m[     3.415][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=12][SYS_BRK][0m
+[32m[     3.416][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.417][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=21][SYS_ACCESS][0m
+[32m[     3.418][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=257][SYS_OPENAT][0m
+[32m[     3.419][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=262][SYS_FSTATAT][0m
+[32m[     3.420][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=257][SYS_OPENAT][0m
+[32m[     3.421][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=262][SYS_FSTATAT][0m
+[32m[     3.422][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=257][SYS_OPENAT][0m
+[32m[     3.423][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=0][SYS_READ][0m
+[32m[     3.424][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=5][SYS_FSTAT][0m
+[32m[     3.425][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.426][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.427][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.428][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.429][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=3][SYS_CLOSE][0m
+[32m[     3.430][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=257][SYS_OPENAT][0m
+[32m[     3.431][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=0][SYS_READ][0m
+[32m[     3.432][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=5][SYS_FSTAT][0m
+[32m[     3.433][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.434][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.435][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.436][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.437][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.438][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=3][SYS_CLOSE][0m
+[32m[     3.439][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=257][SYS_OPENAT][0m
+[32m[     3.440][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=0][SYS_READ][0m
+[32m[     3.441][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=17][SYS_PREAD64][0m
+[32m[     3.442][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=5][SYS_FSTAT][0m
+[32m[     3.443][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=17][SYS_PREAD64][0m
+[32m[     3.444][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.445][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.446][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.447][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.448][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.449][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=3][SYS_CLOSE][0m
+[32m[     3.450][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=9][SYS_MMAP][0m
+[32m[     3.451][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=158][SYS_ARCH_PRCTL][0m
+[32m[     3.452][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=218][SYS_SET_TID_ADDRESS][0m
+[32m[     3.453][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.454][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 334[0m
+[32m[     3.457][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=10][SYS_MPROTECT][0m
+[32m[     3.458][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=10][SYS_MPROTECT][0m
+[32m[     3.459][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=10][SYS_MPROTECT][0m
+[32m[     3.461][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=10][SYS_MPROTECT][0m
+[32m[     3.462][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=10][SYS_MPROTECT][0m
+[32m[     3.463][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=302][SYS_PRLIMIT64][0m
+[32m[     3.464][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=318][SYS_GETRANDOM][0m
+[32m[     3.465][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=102][SYS_GETUID][0m
+[32m[     3.466][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=16][SYS_IOCTL][0m
+[32m[     3.467][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=16][SYS_IOCTL][0m
+[32m[     3.468][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=12][SYS_BRK][0m
+[32m[     3.469][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=12][SYS_BRK][0m
+[32m[     3.470][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=262][SYS_FSTATAT][0m
+[32m[     3.471][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=1][SYS_WRITE][0m
+ls: /dev/dri: No such file or directory
+[32m[     3.473][0m [34mINFO  [0m: [39m[0m[39m[pid=3][tid=3][id=231][SYS_EXIT_GROUP][0m
+[32m[     3.478][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=15][SYS_RT_SIGRETURN][0m
+[32m[     3.479][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.480][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=1][SYS_WRITE][0m
+--- /sys/class/drm ---
+[32m[     3.482][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.483][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=56][SYS_CLONE][0m
+[32m[     3.490][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.491][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.492][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.493][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.494][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=3][SYS_CLOSE][0m
+[32m[     3.495][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.496][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=59][SYS_EXECVE][0m
+[32m[     3.502][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=12][SYS_BRK][0m
+[32m[     3.503][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.504][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=21][SYS_ACCESS][0m
+[32m[     3.505][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=257][SYS_OPENAT][0m
+[32m[     3.506][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=262][SYS_FSTATAT][0m
+[32m[     3.508][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=257][SYS_OPENAT][0m
+[32m[     3.509][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=262][SYS_FSTATAT][0m
+[32m[     3.510][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=257][SYS_OPENAT][0m
+[32m[     3.511][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=0][SYS_READ][0m
+[32m[     3.512][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=5][SYS_FSTAT][0m
+[32m[     3.513][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.514][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.515][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.516][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.517][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=3][SYS_CLOSE][0m
+[32m[     3.518][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=257][SYS_OPENAT][0m
+[32m[     3.519][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=0][SYS_READ][0m
+[32m[     3.520][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=5][SYS_FSTAT][0m
+[32m[     3.521][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.522][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.523][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.524][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.525][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.526][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=3][SYS_CLOSE][0m
+[32m[     3.527][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=257][SYS_OPENAT][0m
+[32m[     3.528][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=0][SYS_READ][0m
+[32m[     3.529][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=17][SYS_PREAD64][0m
+[32m[     3.530][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=5][SYS_FSTAT][0m
+[32m[     3.531][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=17][SYS_PREAD64][0m
+[32m[     3.532][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.533][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.534][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.535][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.536][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.537][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=3][SYS_CLOSE][0m
+[32m[     3.538][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=9][SYS_MMAP][0m
+[32m[     3.539][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=158][SYS_ARCH_PRCTL][0m
+[32m[     3.540][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=218][SYS_SET_TID_ADDRESS][0m
+[32m[     3.541][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.542][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 334[0m
+[32m[     3.543][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=10][SYS_MPROTECT][0m
+[32m[     3.544][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=10][SYS_MPROTECT][0m
+[32m[     3.545][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=10][SYS_MPROTECT][0m
+[32m[     3.546][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=10][SYS_MPROTECT][0m
+[32m[     3.547][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=10][SYS_MPROTECT][0m
+[32m[     3.548][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=302][SYS_PRLIMIT64][0m
+[32m[     3.549][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=318][SYS_GETRANDOM][0m
+[32m[     3.550][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=102][SYS_GETUID][0m
+[32m[     3.551][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=16][SYS_IOCTL][0m
+[32m[     3.552][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=16][SYS_IOCTL][0m
+[32m[     3.553][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=12][SYS_BRK][0m
+[32m[     3.554][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=12][SYS_BRK][0m
+[32m[     3.555][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=262][SYS_FSTATAT][0m
+[32m[     3.556][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=1][SYS_WRITE][0m
+ls: /sys/class/drm: No such file or directory
+[32m[     3.558][0m [34mINFO  [0m: [39m[0m[39m[pid=4][tid=4][id=231][SYS_EXIT_GROUP][0m
+[32m[     3.563][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=15][SYS_RT_SIGRETURN][0m
+[32m[     3.564][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.565][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=1][SYS_WRITE][0m
+--- /sys/class/drm/card0 ---
+[32m[     3.567][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=72][SYS_FCNTL][0m
+[32m[     3.568][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=33][SYS_DUP2][0m
+[32m[     3.569][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.570][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=56][SYS_CLONE][0m
+[32m[     3.577][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.578][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.579][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.580][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.581][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=3][SYS_CLOSE][0m
+[32m[     3.582][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.583][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=59][SYS_EXECVE][0m
+[32m[     3.589][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=12][SYS_BRK][0m
+[32m[     3.590][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.591][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=21][SYS_ACCESS][0m
+[32m[     3.592][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=257][SYS_OPENAT][0m
+[32m[     3.593][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=262][SYS_FSTATAT][0m
+[32m[     3.594][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=257][SYS_OPENAT][0m
+[32m[     3.595][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=262][SYS_FSTATAT][0m
+[32m[     3.596][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=257][SYS_OPENAT][0m
+[32m[     3.597][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=0][SYS_READ][0m
+[32m[     3.598][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=5][SYS_FSTAT][0m
+[32m[     3.599][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.600][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.601][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.602][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.603][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=3][SYS_CLOSE][0m
+[32m[     3.604][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=257][SYS_OPENAT][0m
+[32m[     3.605][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=0][SYS_READ][0m
+[32m[     3.606][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=5][SYS_FSTAT][0m
+[32m[     3.608][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.609][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.610][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.611][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.612][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.613][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=3][SYS_CLOSE][0m
+[32m[     3.614][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=257][SYS_OPENAT][0m
+[32m[     3.615][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=0][SYS_READ][0m
+[32m[     3.616][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=17][SYS_PREAD64][0m
+[32m[     3.617][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=5][SYS_FSTAT][0m
+[32m[     3.618][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=17][SYS_PREAD64][0m
+[32m[     3.619][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.620][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.621][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.622][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.623][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.624][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=3][SYS_CLOSE][0m
+[32m[     3.625][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=9][SYS_MMAP][0m
+[32m[     3.626][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=158][SYS_ARCH_PRCTL][0m
+[32m[     3.627][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=218][SYS_SET_TID_ADDRESS][0m
+[32m[     3.628][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.629][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 334[0m
+[32m[     3.630][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=10][SYS_MPROTECT][0m
+[32m[     3.631][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=10][SYS_MPROTECT][0m
+[32m[     3.632][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=10][SYS_MPROTECT][0m
+[32m[     3.633][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=10][SYS_MPROTECT][0m
+[32m[     3.634][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=10][SYS_MPROTECT][0m
+[32m[     3.635][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=302][SYS_PRLIMIT64][0m
+[32m[     3.636][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=318][SYS_GETRANDOM][0m
+[32m[     3.637][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=102][SYS_GETUID][0m
+[32m[     3.638][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=16][SYS_IOCTL][0m
+[32m[     3.639][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=16][SYS_IOCTL][0m
+[32m[     3.640][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=12][SYS_BRK][0m
+[32m[     3.641][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=12][SYS_BRK][0m
+[32m[     3.642][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=262][SYS_FSTATAT][0m
+[32m[     3.644][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=1][SYS_WRITE][0m
+ls: /sys/class/drm/card0: No such file or directory
+[32m[     3.646][0m [34mINFO  [0m: [39m[0m[39m[pid=5][tid=5][id=231][SYS_EXIT_GROUP][0m
+[32m[     3.650][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=15][SYS_RT_SIGRETURN][0m
+[32m[     3.651][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.652][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=33][SYS_DUP2][0m
+[32m[     3.653][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=3][SYS_CLOSE][0m
+[32m[     3.654][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=1][SYS_WRITE][0m
+--- /compat/arch ---
+[32m[     3.656][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=72][SYS_FCNTL][0m
+[32m[     3.657][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=33][SYS_DUP2][0m
+[32m[     3.658][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=262][SYS_FSTATAT][0m
+[32m[     3.659][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.660][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=56][SYS_CLONE][0m
+[32m[     3.667][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.669][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.670][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.671][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.672][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=3][SYS_CLOSE][0m
+[32m[     3.673][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.674][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=59][SYS_EXECVE][0m
+[32m[     3.679][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=158][SYS_ARCH_PRCTL][0m
+[32m[     3.680][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=218][SYS_SET_TID_ADDRESS][0m
+[32m[     3.681][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=7][SYS_POLL][0m
+[32m[     3.682][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.683][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.684][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=131][SYS_SIGALTSTACK][0m
+[32m[     3.685][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=9][SYS_MMAP][0m
+[32m[     3.686][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=10][SYS_MPROTECT][0m
+[32m[     3.687][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=131][SYS_SIGALTSTACK][0m
+[32m[     3.688][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.689][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.690][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.691][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.692][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=12][SYS_BRK][0m
+[32m[     3.693][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=12][SYS_BRK][0m
+[32m[     3.694][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=9][SYS_MMAP][0m
+[32m[     3.695][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=9][SYS_MMAP][0m
+[32m[     3.696][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=9][SYS_MMAP][0m
+[32m[     3.697][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=1][SYS_WRITE][0m
+aster-coreutils:
+[32m[     3.698][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=6][SYS_LSTAT][0m
+[32m[     3.699][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=1][SYS_WRITE][0m
+ls[32m[     3.700][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=1][SYS_WRITE][0m
+: [32m[     3.701][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=1][SYS_WRITE][0m
+No such file or directory (os error 2)[32m[     3.703][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=1][SYS_WRITE][0m
+
+[32m[     3.704][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=11][SYS_MUNMAP][0m
+[32m[     3.705][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=11][SYS_MUNMAP][0m
+[32m[     3.706][0m [34mINFO  [0m: [39m[0m[39m[pid=6][tid=6][id=231][SYS_EXIT_GROUP][0m
+[32m[     3.711][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=15][SYS_RT_SIGRETURN][0m
+[32m[     3.712][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.713][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=33][SYS_DUP2][0m
+[32m[     3.714][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=3][SYS_CLOSE][0m
+[32m[     3.715][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=1][SYS_WRITE][0m
+--- aster-sh ---
+[32m[     3.716][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=293][SYS_PIPE2][0m
+[32m[     3.717][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.718][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=56][SYS_CLONE][0m
+[32m[     3.725][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.726][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=3][SYS_CLOSE][0m
+[32m[     3.727][0m [34mINFO  [0m: [39m[0m[39m[pid=7][tid=7][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.728][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.729][0m [34mINFO  [0m: [39m[0m[39m[pid=7][tid=7][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.730][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=56][SYS_CLONE][0m
+[32m[     3.737][0m [34mINFO  [0m: [39m[0m[39m[pid=7][tid=7][id=3][SYS_CLOSE][0m
+[32m[     3.738][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.739][0m [34mINFO  [0m: [39m[0m[39m[pid=7][tid=7][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.740][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.741][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.742][0m [34mINFO  [0m: [39m[0m[39m[pid=7][tid=7][id=3][SYS_CLOSE][0m
+[32m[     3.743][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=3][SYS_CLOSE][0m
+[32m[     3.744][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=3][SYS_CLOSE][0m
+[32m[     3.745][0m [34mINFO  [0m: [39m[0m[39m[pid=7][tid=7][id=33][SYS_DUP2][0m
+[32m[     3.746][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.747][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.748][0m [34mINFO  [0m: [39m[0m[39m[pid=7][tid=7][id=3][SYS_CLOSE][0m
+[32m[     3.749][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=33][SYS_DUP2][0m
+[32m[     3.750][0m [34mINFO  [0m: [39m[0m[39m[pid=7][tid=7][id=1][SYS_WRITE][0m
+[32m[     3.751][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=3][SYS_CLOSE][0m
+[32m[     3.752][0m [34mINFO  [0m: [39m[0m[39m[pid=7][tid=7][id=231][SYS_EXIT_GROUP][0m
+[32m[     3.755][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=72][SYS_FCNTL][0m
+[32m[     3.757][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=15][SYS_RT_SIGRETURN][0m
+[32m[     3.758][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=33][SYS_DUP2][0m
+[32m[     3.759][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.760][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=262][SYS_FSTATAT][0m
+[32m[     3.761][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=59][SYS_EXECVE][0m
+[32m[     3.766][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=158][SYS_ARCH_PRCTL][0m
+[32m[     3.767][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=218][SYS_SET_TID_ADDRESS][0m
+[32m[     3.768][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=7][SYS_POLL][0m
+[32m[     3.769][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.770][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.771][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=131][SYS_SIGALTSTACK][0m
+[32m[     3.772][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=9][SYS_MMAP][0m
+[32m[     3.773][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=10][SYS_MPROTECT][0m
+[32m[     3.774][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=131][SYS_SIGALTSTACK][0m
+[32m[     3.775][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.776][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.777][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.778][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.779][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=12][SYS_BRK][0m
+[32m[     3.780][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=12][SYS_BRK][0m
+[32m[     3.781][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=9][SYS_MMAP][0m
+[32m[     3.782][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=9][SYS_MMAP][0m
+[32m[     3.783][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=16][SYS_IOCTL][0m
+[32m[     3.784][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=0][SYS_READ][0m
+[32m[     3.785][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=9][SYS_MMAP][0m
+[32m[     3.786][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=9][SYS_MMAP][0m
+[32m[     3.787][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=1][SYS_WRITE][0m
+from-aster-sh
+[32m[     3.788][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=79][SYS_GETCWD][0m
+[32m[     3.789][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=1][SYS_WRITE][0m
+/
+[32m[     3.790][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=11][SYS_MUNMAP][0m
+[32m[     3.791][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=0][SYS_READ][0m
+[32m[     3.792][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=11][SYS_MUNMAP][0m
+[32m[     3.793][0m [34mINFO  [0m: [39m[0m[39m[pid=8][tid=8][id=231][SYS_EXIT_GROUP][0m
+[32m[     3.800][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=15][SYS_RT_SIGRETURN][0m
+[32m[     3.801][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.802][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=1][SYS_WRITE][0m
+--- compositor ---
+[32m[     3.804][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=262][SYS_FSTATAT][0m
+[32m[     3.805][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.806][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=56][SYS_CLONE][0m
+[32m[     3.814][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.815][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.816][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.817][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.818][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=3][SYS_CLOSE][0m
+[32m[     3.819][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.820][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=59][SYS_EXECVE][0m
+[32m[     3.825][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=158][SYS_ARCH_PRCTL][0m
+[32m[     3.826][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=218][SYS_SET_TID_ADDRESS][0m
+[32m[     3.827][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=7][SYS_POLL][0m
+[32m[     3.828][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.829][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.830][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=131][SYS_SIGALTSTACK][0m
+[32m[     3.831][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=9][SYS_MMAP][0m
+[32m[     3.832][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=10][SYS_MPROTECT][0m
+[32m[     3.833][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=131][SYS_SIGALTSTACK][0m
+[32m[     3.834][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.835][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.836][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.837][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.838][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=12][SYS_BRK][0m
+[32m[     3.839][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=12][SYS_BRK][0m
+[32m[     3.840][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=9][SYS_MMAP][0m
+[32m[     3.841][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=9][SYS_MMAP][0m
+[32m[     3.842][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=2][SYS_OPEN][0m
+[32m[     3.843][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=1][SYS_WRITE][0m
+aster-compositor: [32m[     3.844][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=1][SYS_WRITE][0m
+cannot open /dev/dri/card0: No such file or directory (os error 2)[32m[     3.846][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=1][SYS_WRITE][0m
+
+[32m[     3.847][0m [34mINFO  [0m: [39m[0m[39m[pid=9][tid=9][id=231][SYS_EXIT_GROUP][0m
+[32m[     3.852][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=15][SYS_RT_SIGRETURN][0m
+[32m[     3.853][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.854][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=1][SYS_WRITE][0m
+compositor exit=1
+[32m[     3.855][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=1][SYS_WRITE][0m
+=== phase7 done ===
+[32m[     3.856][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=262][SYS_FSTATAT][0m
+[32m[     3.857][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.858][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=56][SYS_CLONE][0m
+[32m[     3.865][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.866][0m [34mINFO  [0m: [39m[0m[39m[pid=2][tid=2][id=61][SYS_WAIT4][0m
+[32m[     3.867][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.868][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=14][SYS_RT_SIGPROCMASK][0m
+[32m[     3.869][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=3][SYS_CLOSE][0m
+[32m[     3.870][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=13][SYS_RT_SIGACTION][0m
+[32m[     3.871][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=59][SYS_EXECVE][0m
+[32m[     3.877][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=12][SYS_BRK][0m
+[32m[     3.878][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.879][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=21][SYS_ACCESS][0m
+[32m[     3.880][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=257][SYS_OPENAT][0m
+[32m[     3.881][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=262][SYS_FSTATAT][0m
+[32m[     3.882][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=257][SYS_OPENAT][0m
+[32m[     3.883][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=262][SYS_FSTATAT][0m
+[32m[     3.884][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=257][SYS_OPENAT][0m
+[32m[     3.885][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=0][SYS_READ][0m
+[32m[     3.886][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=5][SYS_FSTAT][0m
+[32m[     3.887][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.888][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.889][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.890][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.891][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=3][SYS_CLOSE][0m
+[32m[     3.892][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=257][SYS_OPENAT][0m
+[32m[     3.893][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=0][SYS_READ][0m
+[32m[     3.894][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=5][SYS_FSTAT][0m
+[32m[     3.895][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.896][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.897][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.898][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.899][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.900][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=3][SYS_CLOSE][0m
+[32m[     3.901][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=257][SYS_OPENAT][0m
+[32m[     3.902][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=0][SYS_READ][0m
+[32m[     3.903][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=17][SYS_PREAD64][0m
+[32m[     3.904][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=5][SYS_FSTAT][0m
+[32m[     3.905][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=17][SYS_PREAD64][0m
+[32m[     3.906][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.907][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.908][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.909][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.910][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.911][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=3][SYS_CLOSE][0m
+[32m[     3.912][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=9][SYS_MMAP][0m
+[32m[     3.914][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=158][SYS_ARCH_PRCTL][0m
+[32m[     3.915][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=218][SYS_SET_TID_ADDRESS][0m
+[32m[     3.916][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=273][SYS_SET_ROBUST_LIST][0m
+[32m[     3.917][0m [93mWARN  [0m: [39m[0m[39mUnimplemented syscall number: 334[0m
+[32m[     3.918][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=10][SYS_MPROTECT][0m
+[32m[     3.919][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=10][SYS_MPROTECT][0m
+[32m[     3.920][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=10][SYS_MPROTECT][0m
+[32m[     3.921][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=10][SYS_MPROTECT][0m
+[32m[     3.922][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=10][SYS_MPROTECT][0m
+[32m[     3.923][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=302][SYS_PRLIMIT64][0m
+[32m[     3.924][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=318][SYS_GETRANDOM][0m
+[32m[     3.925][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=102][SYS_GETUID][0m
+[32m[     3.926][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=230][SYS_CLOCK_NANOSLEEP][0m
+[32m[     3.927][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=63][SYS_UNAME][0m
+[32m[     3.928][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=21][SYS_ACCESS][0m
+[32m[     3.929][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=257][SYS_OPENAT][0m
+[32m[     3.930][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=162][SYS_SYNC][0m
+[32m[     3.931][0m [34mINFO  [0m: [39m[0m[39m[pid=10][tid=10][id=169][SYS_REBOOT][0m

@@ -1,0 +1,22 @@
+﻿captured: 2026-12-17T15:20:11+04:00
+kernel: Linux hj-20nks0qn15 7.3.8-arch1-1 #1 SMP PREEMPT_DYNAMIC Sun, 06 Dec 2026 12:15:27 +0000 x86_64 GNU/Linux
+cmdline: initrd=\[REDACTED]\7.3.8-arch1-1\initrd nvme_load=YES nowatchdog rw root=UUID=[REDACTED-UUID] systemd.machine_id=[REDACTED]
+gpu:
+06:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Picasso/Raven 2 [Radeon Vega Series / Radeon Vega Mobile Series] [1002:15d8] (rev d1)
+	Subsystem: Lenovo Device [17aa:5125]
+	Kernel driver in use: amdgpu
+	Kernel modules: amdgpu
+iommu group 15:
+0000:06:00.0
+git status summary:
+     88 ??
+    266 D
+     97 M
+git head:
+d2b774c Fix the LoongArch kernel load address for QEMU initrd boot
+iso sha256:
+5115069913ebb79dec7c6bdfc8754fb7283a171ab39cc6101b92a35bbd6fb709  /home/hj/data/Downloads/asterinas-laptop/target/asterinas-t495-usb.iso
+usb:
+NAME    SIZE TYPE FSTYPE LABEL
+sda    14.6G disk        
+â””â”€sda1 14.6G part ntfs   ASTERINAS

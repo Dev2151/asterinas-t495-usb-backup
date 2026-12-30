@@ -1,0 +1,11 @@
+[package]
+name = "aster-coreutils"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "aster-coreutils"
+path = "src/main.rs"
+
+[lints.rust]
+unsafe_code = "forbid"

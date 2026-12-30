@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/vfs-layout",
+    "crates/rust-init",
+    "crates/aster-coreutils",
+    "crates/aster-sh",
+    "crates/aster-compositor",
+]
+
+[profile.release]
+opt-level = 2
+lto = true
+panic = "abort"
